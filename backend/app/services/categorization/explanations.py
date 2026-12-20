@@ -9,7 +9,7 @@ def suggestion_explanations(description, categories):
         return {}
     if categories == ["Income"]:
         return {
-            "Income": "You selected money in. Verify whether this is income, a transfer or a refund."
+            "Income": "The description contains an earnings term such as salary or interest credit. Verify the purpose before saving."
         }
     model = load_suggestion_model()
     if model is None:

@@ -1,6 +1,18 @@
 """Transaction CRUD, filtering, pagination and CSV import over HTTP."""
 
 import io
+from unittest.mock import AsyncMock, patch
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def controlled_categorization_provider():
+    # Whole Foods is not a trusted automatic rule. These API tests exercise the
+    # optional provider's success path, not live network availability/accuracy.
+    async def classify(merchant):
+        return "Groceries" if merchant == "Whole Foods Market" else "Other"
+    with patch("app.services.transaction.categorize_merchant_with_llm", new=AsyncMock(side_effect=classify)):
+        yield
 
 
 def tx_payload(**overrides):

@@ -68,7 +68,7 @@ def test_parse_csv_statement_debit_credit():
     assert parsed[1]["description"] == "Venmo Cashout"
     assert parsed[1]["amount"] == Decimal("120.00")
     assert parsed[1]["type"] == "income"
-    assert parsed[1]["category"] == "Income"  # Venmo matches Income credit case
+    assert parsed[1]["category"] is None  # Cash movement alone does not establish earnings.
 
     # Netflix Expense
     assert parsed[2]["date"] == date(2026, 8, 12)

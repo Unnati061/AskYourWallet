@@ -39,6 +39,17 @@ in both preview and insertion. Unresolved categories remain nullable; import doe
 categories, create confirmation feedback or opt users into training. Existing transaction,
 authentication, memory and database APIs remain intact. No database migration is needed.
 
+Money in/out is cash direction, not an assertion of earnings or purchase purpose. Unmatched
+credits are not automatically `Income`: salary/payroll/pension/dividend/interest-credit evidence
+is required for that fallback. Explicit self transfers and the user's own confirmed preferences
+still apply. Names, UPI rails and SBI's `DEP TFR` / `WDL TFR` wrappers cannot reliably distinguish
+rent, a gift, loan repayment, a purchase or a personal transfer. Unknown entries remain
+unclassified, and the editor supports choosing the actual purpose without changing direction.
+Unknown incoming receipts also do not receive a misleading Income-only suggestion. This
+policy applies to future Excel/CSV imports and create/automatic recategorization paths; it does
+not rewrite previously imported records or change dashboard cash-flow arithmetic. Previous
+benchmark results are historical and do not measure this policy change on real statements.
+
 ## Privacy and processing limits
 
 - Passwords stay in dialog memory only until close/success and are sent to this app's API over HTTPS on the hosted app. They are not stored in the database, browser storage or application logs.
@@ -65,6 +76,15 @@ dependencies are in `backend/requirements.txt` and are already installed in this
 The normal two-command development workflow is unchanged.
 
 ## Remaining limitations
+
+Receipt-purpose correction verification (20 December 2026): **172 backend tests passed in
+43.96 seconds**, including 10 new synthetic purpose cases; TypeScript/Vite production build
+passes and lint has no errors (existing React warnings remain). Tests check unknown person
+receipts, earnings evidence, explicit self transfers, refunds, Excel/CSV agreement, preserved
+direction, non-persisting preview, explicit correction and reuse of private contextual memory.
+Ordinary categorization tests disable the live provider by default, and the API success-path
+test uses a controlled provider response. These are correctness tests, not accuracy measurements
+on private statements. No imported production rows were rewritten by this correction.
 
 PDF, OCR, `.xlsb`, `.xlsm` and HTML files disguised as `.xls` are not supported. Use the bank's
 Excel export. Encrypted `.xlsx` was tested with a generated Office-compatible fixture; not all

@@ -32,7 +32,8 @@ async def test_manual_override_rules_income_and_model_precedence():
     with patch("app.services.transaction.categorize_with_model", return_value="Healthcare") as ml:
         assert await resolve_category("unknown", explicit_category="Other") == "Other"
         assert await resolve_category("Starbucks") == "Dining"
-        assert await resolve_category("unknown credit", transaction_type="income") == "Income"
+        assert await resolve_category("unknown credit", transaction_type="income") is None
+        assert await resolve_category("Salary credit", transaction_type="income") == "Income"
         ml.assert_not_called()
         assert await resolve_category("unknown expense") == "Healthcare"
         ml.assert_called_once()
@@ -50,7 +51,7 @@ def test_import_uses_model_only_for_unmatched_expenses():
     content = b"Date,Description,Amount\n2026-10-01,unknown expense,-100\n2026-10-02,unknown credit,200\n2026-10-03,Starbucks,-30\n"
     with patch("app.services.transaction.categorize_with_model", return_value="Healthcare") as ml:
         rows = parse_csv_statement(content)
-        assert [row["category"] for row in rows] == ["Healthcare", "Income", "Dining"]
+        assert [row["category"] for row in rows] == ["Healthcare", None, "Dining"]
         ml.assert_called_once_with("unknown expense")
 
 

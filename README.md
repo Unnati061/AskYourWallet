@@ -51,7 +51,11 @@ Transactions preserve explicit user categories, then use keyword rules, a select
 trained classifier, and finally the optional LLM. Uncertain offline predictions abstain.
 Statement import uses rules, private contextual memory and the local classifier without per-row network calls; unresolved
 expenses are marked **Needs review**. Explicitly chosen `Other` remains a confirmed category.
-Unmatched income is categorised as `Income` and bypasses the model.
+Money in/out records cash direction, independently of its category. Receipts need earnings
+evidence (such as salary, payroll or interest credit) to become `Income`; unmatched receipts
+remain unclassified. A person name, UPI/CR, UPI/DR or bank TFR marker alone does not establish
+income or a personal transfer. Users can confirm the purpose in the editor and save a private
+context preference. Incoming receipts bypass the expense model and LLM fallback.
 See [model training and evaluation](backend/ml/README.md) for measured coverage and limitations.
 
 The latest **local-only** engineering update adds private contextual merchant memory,

@@ -24,7 +24,7 @@ from app.services.categorization.memory import (
     matching_preference,
 )
 from app.models.categorization_feedback import CategoryFeedback, MerchantPreference
-from app.services.categorization.indian import indian_category, ambiguous_refund
+from app.services.categorization.indian import indian_category, ambiguous_refund, income_category
 
 
 async def get_transaction(
@@ -165,7 +165,9 @@ async def resolve_category(
         return matched
 
     if transaction_type == "income":
-        return "Income"
+        # Direction says money arrived, not why. Do not run an expense model or
+        # guess with an LLM about a person-to-person receipt.
+        return income_category(description)
     predicted = categorize_with_model(description)
     if predicted:
         return predicted
@@ -460,7 +462,7 @@ def parse_csv_statement(file_content: bytes) -> list[dict]:
                     None
                     if ambiguous_refund(raw_desc)
                     else (
-                        "Income"
+                        income_category(raw_desc)
                         if tx_type == "income"
                         else categorize_with_model(raw_desc)
                     )

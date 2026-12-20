@@ -131,7 +131,7 @@ async def test_direction_change_does_not_reuse_expense_preference(auth_client):
     tx = await add(auth_client, "AMAZON GROCERIES", category="Groceries")
     r = await auth_client.put(f"/api/transactions/{tx['id']}", json={"type": "income"})
     assert r.status_code == 200
-    assert r.json()["category"] == "Income"
+    assert r.json()["category"] is None  # Money arriving from a retailer does not establish earnings.
     assert (await add(auth_client, "AMAZON GROCERIES"))["category"] != "Groceries"
 
 

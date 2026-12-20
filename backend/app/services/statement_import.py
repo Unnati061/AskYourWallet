@@ -20,7 +20,7 @@ import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.services.transaction import _to_decimal
-from app.services.categorization.indian import ambiguous_refund, indian_category
+from app.services.categorization.indian import ambiguous_refund, indian_category, income_category
 from app.services.categorization.rules import categorize_safely, extract_merchant
 from app.services.categorization.ml import categorize_with_model
 
@@ -352,7 +352,7 @@ def parse_statement(content, filename, password="", options=None):
             if key not in cache:
                 category = None if ambiguous_refund(desc) else indian_category(desc) or categorize_safely(desc)
                 if not category and not ambiguous_refund(desc):
-                    category = "Income" if direction == "income" else categorize_with_model(desc)
+                    category = income_category(desc) if direction == "income" else categorize_with_model(desc)
                 cache[key] = category, extract_merchant(desc)
             category, merchant = cache[key]
             transactions.append(dict(date=when, description=desc, amount=amount, type=direction,

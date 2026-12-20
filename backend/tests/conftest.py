@@ -8,6 +8,7 @@ there when the request handlers run.
 
 import pytest
 import pytest_asyncio
+from unittest.mock import patch
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import StaticPool
@@ -19,6 +20,17 @@ from app.main import app
 # Aliased rather than `import app.models`, which would rebind the name `app` to
 # the package and shadow the FastAPI instance imported above.
 from app import models as _models  # noqa: F401
+
+
+@pytest.fixture(autouse=True)
+def no_live_categorization_provider():
+    """Ordinary tests must not depend on an optional .env Groq key or API uptime.
+
+    Provider tests override this with explicit fakes; live checks use the separate
+    opt-in verification harness.
+    """
+    with patch("app.services.categorization.llm.client", None):
+        yield
 
 
 @pytest.fixture

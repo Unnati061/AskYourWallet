@@ -268,6 +268,7 @@ export function TransactionDialog({
                 </option>
               ))}
             </Select>
+            <p className="text-xs text-muted-foreground">Money in/out shows direction, not purpose. Choose Transfer for a known personal transfer; use the actual purpose for rent, purchases or gifts. A person's name or UPI reference alone is insufficient.</p>
             {!selectedCategory && description === debouncedDescription ? (
               <div className="space-y-1.5" aria-live="polite">
                 {suggestionsLoading ? <p className="text-xs text-muted-foreground">Checking category suggestions…</p> : null}

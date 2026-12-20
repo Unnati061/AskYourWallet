@@ -235,6 +235,9 @@ async def preview_statement(
         if key in memory:
             row["category"] = memory[key]
     warnings = ["Importing this statement again can create duplicate transactions."]
+    unresolved_receipts = sum(row["type"] == "income" and row["category"] is None for row in parsed.transactions)
+    if unresolved_receipts:
+        warnings.append(f"{unresolved_receipts} receipts have no confirmed purpose. Money in does not necessarily mean Income. Use Transfer only for payments you know are transfers; names and UPI references alone cannot identify the purpose.")
     if parsed.skipped:
         warnings.append("Some rows cannot be imported. Check the listed row numbers before continuing.")
     if len(parsed.sheets) > 1:

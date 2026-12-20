@@ -127,7 +127,7 @@ def suggest_categories(
     description: str, transaction_type: str = "expense"
 ) -> list[str]:
     """Review hints only. Never save a category, train, use memory or call an API."""
-    from app.services.categorization.indian import ambiguous_refund
+    from app.services.categorization.indian import ambiguous_refund, income_category
 
     if (
         not settings.ML_CATEGORIZATION_ENABLED
@@ -136,7 +136,7 @@ def suggest_categories(
     ):
         return []
     if transaction_type == "income":
-        return ["Income"]
+        return ["Income"] if income_category(description) else []
     model = load_suggestion_model()
     if model is None:
         return []
