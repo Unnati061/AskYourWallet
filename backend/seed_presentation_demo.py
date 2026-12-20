@@ -7,6 +7,7 @@ explicit --hosted flag permits seeding the configured Render Postgres database.
 import asyncio
 import argparse
 import json
+import re
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -97,7 +98,7 @@ async def seed(*, allow_hosted=False):
     url = make_url(settings.DATABASE_URL)
     if allow_hosted:
         assert url.drivername == "postgresql+asyncpg", "Hosted seeding requires PostgreSQL"
-        assert url.database == "askyourwallet", "Unexpected hosted database name"
+        assert re.fullmatch(r"askyourwallet(?:_[a-z0-9]+)?", url.database or ""), "Unexpected hosted database name"
         assert url.host and url.host.startswith("dpg-"), "Expected an explicitly configured Render database"
     else:
         assert url.drivername == "sqlite+aiosqlite", "Use --hosted explicitly for hosted demo seeding"
