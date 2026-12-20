@@ -191,7 +191,7 @@ export function DashboardPage() {
                 <EmptyState
                   icon={ReceiptText}
                   title="No transactions yet"
-                  description="Import a CSV statement or add one by hand to get started."
+                  description="Import an Excel or CSV statement or add a transaction to get started."
                   action={
                     <Link to="/transactions" className={buttonVariants({ size: "sm" })}>
                       Add a transaction

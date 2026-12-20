@@ -30,19 +30,26 @@ synthetic ledger. Live PostgreSQL testing remains unverified because no usable l
 server is installed/running. See the [verification report](docs/FINAL_VERIFICATION.md)
 and [controlled demo checklist](docs/DEMO_CHECKLIST.md), including a synthetic CSV fixture.
 
+Excel import verification (20 December 2026): **162 backend tests pass**. Direct `.xlsx`,
+legacy `.xls` and CSV uploads now support a read-only preview and explicit confirmation.
+Password-protected `.xlsx` opening and the complete browser import flow were checked
+using fictitious SBI-style statements in a disposable local account. No real SBI customer
+statement was inspected. See [statement import](docs/STATEMENT_IMPORT.md) for supported
+formats, safeguards and limits.
+
 ## Screens
 
 | Screen | What it does |
 |---|---|
 | **Dashboard** | Month summary, spending by category, 6-month income/expense trend, recent activity |
-| **Transactions** | Filterable table, create/edit/delete, CSV bank-statement import with a per-row report |
+| **Transactions** | Filterable table, create/edit/delete, Excel/CSV statement upload, password entry, preview and skipped-row report |
 | **Budgets** | Per-category monthly limits as jar fills, over-budget flagging, recurring or single-month scope |
 | **Chat** | Natural-language Q&A over your data, with the tool trail behind each answer |
 | **Settings** | Account, theme, assistant availability, the canonical category list |
 
 Transactions preserve explicit user categories, then use keyword rules, a selective offline
 trained classifier, and finally the optional LLM. Uncertain offline predictions abstain.
-CSV import uses rules and the local classifier without per-row network calls; unresolved
+Statement import uses rules, private contextual memory and the local classifier without per-row network calls; unresolved
 expenses are marked **Needs review**. Explicitly chosen `Other` remains a confirmed category.
 Unmatched income is categorised as `Income` and bypasses the model.
 See [model training and evaluation](backend/ml/README.md) for measured coverage and limitations.
@@ -73,7 +80,7 @@ for dataset provenance, rejected automatic candidates, per-category results and 
 | Auth | JWT — `python-jose` + `passlib`, tokens issued by the API itself |
 | AI | Groq free tier (`openai/gpt-oss-120b`) with tool-use / function calling |
 | Transaction model | TF-IDF + Naive Bayes for bank descriptions; offline JSON/NumPy inference |
-| CSV import | pandas |
+| Statement import | pandas, openpyxl, xlrd, msoffcrypto-tool; bounded preview and explicit confirmation |
 
 Everything runs on free tiers. No paid API is required, and the app is fully usable with no AI key
 at all — only the chat page needs one.
@@ -102,7 +109,7 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
 `DATABASE_URL` in the example already selects SQLite. `GROQ_API_KEY` is optional; without one,
-signup, transactions, CSV import, budgets and the dashboard work normally, while live AI chat is
+signup, transactions, Excel/CSV import, budgets and the dashboard work normally, while live AI chat is
 disabled with an explanation. Install frontend packages once:
 
 ```powershell
@@ -150,10 +157,11 @@ what was actually tested and PostgreSQL limitations are in
 [FINAL_VERIFICATION.md](docs/FINAL_VERIFICATION.md).
 
 ```powershell
+.\backend\.venv\Scripts\python.exe -m pip install -r backend\requirements-test.txt
 .\backend\.venv\Scripts\python.exe -m pytest -c backend\pytest.ini
 ```
 
-Tests cover auth and token handling, transaction CRUD and CSV import, the rules engine and its
+Tests cover auth and token handling, transaction CRUD and Excel/CSV import, the rules engine and its
 LLM fallback, budget/dashboard aggregation, and the chat tool-use loop (against a mocked provider, so
 the suite needs no API key and makes no network calls). Additional model tests cover abstention,
 precedence, offline import, and real predictions through create/edit/import API endpoints.

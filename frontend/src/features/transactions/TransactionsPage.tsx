@@ -152,7 +152,7 @@ export function TransactionsPage() {
           <>
             <Button variant="outline" size="sm" onClick={() => setImportOpen(true)}>
               <Upload />
-              Import CSV
+              Import statement
             </Button>
             <Button size="sm" onClick={openAdd}>
               <Plus />
@@ -245,7 +245,7 @@ export function TransactionsPage() {
             description={
               hasActiveFilters(filters)
                 ? "Widen the date range or clear the filters to see more."
-                : "Import a CSV statement or add a transaction by hand to get started."
+                : "Import an Excel or CSV statement or add a transaction to get started."
             }
             action={
               hasActiveFilters(filters) ? (

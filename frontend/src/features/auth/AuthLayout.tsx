@@ -8,7 +8,7 @@ const POINTS = [
   {
     icon: TableProperties,
     title: "Import a statement",
-    body: "Import a bank CSV, with uncertain categories kept ready for your review.",
+    body: "Import Excel or CSV statements, preview the rows, then confirm.",
   },
   {
     icon: PiggyBank,

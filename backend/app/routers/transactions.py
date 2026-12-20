@@ -3,7 +3,7 @@ import uuid
 from datetime import date
 from typing import Optional
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from starlette.concurrency import run_in_threadpool
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, delete
@@ -35,6 +35,13 @@ from app.services.transaction import (
     bulk_confirm_review,
 )
 from app.services.categorization.memory import annotate_preference_conflicts
+from app.schemas.statement_import import StatementPreview
+from app.services.statement_import import (
+    ImportOptions, StatementError, parse_statement, PREVIEW_ROWS,
+)
+from app.services.categorization.memory import preferences, context_key
+from decimal import Decimal
+from pydantic import ValidationError
 
 router = APIRouter(prefix="/api/transactions", tags=["transactions"])
 
@@ -190,19 +197,86 @@ async def add_transaction(
     return await create_transaction(db, data, current_user.id)
 
 
+async def read_statement(file, password, options):
+    """Expected failures contain only safe messages, never file/password contents."""
+    try:
+        content = await file.read(MAX_UPLOAD_BYTES + 1)
+    finally:
+        await file.close()
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="File is larger than the 5 MB limit.")
+    try:
+        if len(options) > 8192:
+            raise ValueError("oversized settings")
+        settings = ImportOptions.model_validate_json(options)
+    except (ValidationError, ValueError):
+        raise HTTPException(status_code=400, detail="Invalid statement import settings.") from None
+    try:
+        return await run_in_threadpool(parse_statement, content, file.filename, password, settings)
+    except StatementError as exc:
+        raise HTTPException(status_code=400, detail=exc.detail) from None
+    except Exception:
+        raise HTTPException(status_code=400, detail="The statement could not be read. Check the file format and selected table.") from None
+
+
+@router.post("/import/preview", response_model=StatementPreview)
+async def preview_statement(
+    file: UploadFile = File(...),
+    password: str = Form(default=""),
+    options: str = Form(default="{}"),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Authenticated, non-persisting preview. No raw statement or password cache."""
+    parsed = await read_statement(file, password, options)
+    memory = await preferences(db, current_user.id)
+    for row in parsed.transactions:
+        key = context_key(row["description"], row["type"])
+        if key in memory:
+            row["category"] = memory[key]
+    warnings = ["Importing this statement again can create duplicate transactions."]
+    if parsed.skipped:
+        warnings.append("Some rows cannot be imported. Check the listed row numbers before continuing.")
+    if len(parsed.sheets) > 1:
+        warnings.append("This workbook has multiple worksheets. Confirm the selected transaction worksheet.")
+    return StatementPreview(
+        rows=parsed.transactions[:PREVIEW_ROWS], transaction_count=len(parsed.transactions),
+        skipped_count=len(parsed.skipped), ignored_count=parsed.ignored,
+        skipped_rows=parsed.skipped[:20], sheets=parsed.sheets, columns=parsed.columns,
+        options=parsed.options.model_dump(), password_protected=parsed.encrypted,
+        money_in=sum((r["amount"] for r in parsed.transactions if r["type"] == "income"), Decimal("0")),
+        money_out=sum((r["amount"] for r in parsed.transactions if r["type"] == "expense"), Decimal("0")),
+        fingerprint=parsed.fingerprint, warnings=warnings,
+    )
+
+
 @router.post(
     "/import", response_model=ImportResult, status_code=status.HTTP_201_CREATED
 )
 async def import_transactions(
     file: UploadFile = File(...),
+    password: str = Form(default=""),
+    options: str = Form(default="{}"),
+    fingerprint: str | None = Form(default=None),
+    allow_skipped: bool = Form(default=False),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Import transactions from a CSV bank statement."""
+    """Confirm a preview; existing CSV clients retain their original import API."""
+    if fingerprint is not None or (file.filename or "").lower().endswith((".xlsx", ".xls")):
+        parsed = await read_statement(file, password, options)
+        if not fingerprint or fingerprint != parsed.fingerprint:
+            raise HTTPException(status_code=409, detail="Preview this file and its settings again before importing.")
+        if parsed.skipped and not allow_skipped:
+            raise HTTPException(status_code=409, detail="Confirm that you reviewed the skipped rows before importing.")
+        count = await bulk_create_transactions(db, parsed.transactions, current_user.id)
+        pending = sum(row["category"] is None for row in parsed.transactions)
+        return ImportResult(imported_count=count, needs_review_count=pending,
+                            message=f"Imported {count} transactions. {len(parsed.skipped)} rows were skipped.")
     if not (file.filename or "").lower().endswith(".csv"):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Only .csv files are supported.",
+            detail="Choose a CSV, XLSX or XLS statement. PDF import is not supported yet.",
         )
 
     content = await file.read(MAX_UPLOAD_BYTES + 1)

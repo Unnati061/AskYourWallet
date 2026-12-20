@@ -75,6 +75,32 @@ export interface ImportResult {
   needs_review_count?: number;
 }
 
+export type StatementField = 'date' | 'description' | 'debit' | 'credit' | 'amount' | 'direction';
+
+export interface StatementImportOptions {
+  sheet: string | null;
+  header_row: number | null;
+  date_order: 'day_first' | 'month_first';
+  amount_mode: 'auto' | 'signed' | 'expense' | 'income';
+  columns: Partial<Record<StatementField, number | null>> | null;
+}
+
+export interface StatementPreview {
+  rows: Array<Pick<Transaction, 'date' | 'description' | 'amount' | 'type' | 'category'>>;
+  transaction_count: number;
+  skipped_count: number;
+  ignored_count: number;
+  skipped_rows: Array<{row: number; reason: string}>;
+  sheets: string[];
+  columns: string[];
+  options: StatementImportOptions;
+  password_protected: boolean;
+  money_in: string;
+  money_out: string;
+  fingerprint: string;
+  warnings: string[];
+}
+
 export interface CategoryInfo {
   name: string;
   /** Lucide icon name in kebab-case, e.g. "shopping-cart". */

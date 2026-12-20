@@ -5,6 +5,8 @@ import type {
   TransactionFilters,
   TransactionInput,
   TransactionPage,
+  StatementImportOptions,
+  StatementPreview,
 } from "@/lib/types";
 
 /**
@@ -58,13 +60,30 @@ export async function bulkReviewTransactions(ids: string[], category: string, re
 }
 
 /**
- * CSV import. No Content-Type is set here on purpose: the browser has to write
+ * Statement import. No Content-Type is set here on purpose: the browser has to write
  * `multipart/form-data; boundary=…` itself, and the shared axios instance
  * deliberately carries no default Content-Type for the same reason.
  */
-export async function importTransactions(file: File): Promise<ImportResult> {
+export async function importTransactions(file: File, confirmation?: {
+  password: string; options: StatementImportOptions; fingerprint: string; allowSkipped: boolean;
+}): Promise<ImportResult> {
   const form = new FormData();
   form.append("file", file);
-  const { data } = await api.post<ImportResult>("/transactions/import", form);
+  if (confirmation) {
+    form.append('password', confirmation.password);
+    form.append('options', JSON.stringify(confirmation.options));
+    form.append('fingerprint', confirmation.fingerprint);
+    form.append('allow_skipped', String(confirmation.allowSkipped));
+  }
+  const { data } = await api.post<ImportResult>("/transactions/import", form, {timeout: 90000});
+  return data;
+}
+
+export async function previewStatement(file: File, password: string, options: StatementImportOptions): Promise<StatementPreview> {
+  const form = new FormData();
+  form.append('file', file);
+  form.append('password', password);
+  form.append('options', JSON.stringify(options));
+  const {data} = await api.post<StatementPreview>('/transactions/import/preview', form, {timeout: 90000});
   return data;
 }

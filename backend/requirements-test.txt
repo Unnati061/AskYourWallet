@@ -1,0 +1,3 @@
+-r requirements.txt
+# Generates synthetic legacy Excel fixtures; not needed by the running app.
+xlwt==1.3.0
