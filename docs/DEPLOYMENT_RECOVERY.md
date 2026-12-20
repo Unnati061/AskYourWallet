@@ -30,8 +30,24 @@ also sleep after inactivity and take about a minute to wake.
 Vercel's automatic Git deployment initially failed with `vite: command not found`:
 the Git integration was building the repository root instead of `frontend`.
 The project Root Directory was corrected to `frontend` and Build Command set to
-`npm run build`. Final frontend deployment/browser verification follows the corrective
-commit; backend restoration is already verified as recorded above.
+`npm run build`. The corrective deployment succeeded. The production frontend still
+uses `https://askyourwallet-api.onrender.com/api`, with browser-origin CORS verified.
+
+## Final public browser checks
+
+- Used **Fill in the seeded demo account** on the public Vercel login page and
+  reached the authenticated Dashboard showing the expected December figures.
+- Transactions loaded the hosted fixture rows; missing categories display a dash.
+- Budgets displayed14 categories, including Shopping Rs1,298 and Dining Rs395 over.
+- Signed out and signed in again. The app correctly returned to the previously
+  requested Budgets page; navigation back to Dashboard worked.
+- One browser attempt during the rollout returned a connection error. Subsequent
+  browser sign-ins succeeded after backend health was confirmed; this is not a
+  promise of uninterrupted service or instant free-tier cold starts.
+
+Demo login: `demo@askyourwallet.app` / `demo12345`. Select **December2026** for the
+presentation totals. Older accounts in the deleted database were not recovered;
+only the authorized synthetic demo data was installed in this replacement database.
 
 The backend runtime remains free. No paid instance, disk or add-on was purchased.
 Temporary external DB access used for verified TLS migrations/seeding was removed;

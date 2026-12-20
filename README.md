@@ -10,6 +10,8 @@ database. Its scheduled expiry is **19 January 2027**; export/migrate demo data 
 then to keep it available. Render's free API service can also sleep after inactivity.
 The additive presentation loader supports an explicit `--hosted` option for authorized
 Render demo provisioning; it never replaces existing ledger data.
+Recovery includes live PostgreSQL migration/seeding, public browser sign-in and
+deployed dashboard/budget verification: [deployment recovery report](docs/DEPLOYMENT_RECOVERY.md).
 
 A personal finance assistant you can talk to. It imports your bank statements, categorises the
 transactions, tracks per-category budgets, and answers questions about your money in plain
