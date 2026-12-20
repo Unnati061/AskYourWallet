@@ -1,0 +1,15 @@
+{
+  "all_test_rows": 426,
+  "non_other_coverage": 0.2746478873239437,
+  "other_rate": 0.7253521126760564,
+  "unambiguously_mapped_rows": 142,
+  "mapped_subset": {
+    "rows": 142,
+    "accuracy": 0.4859154929577465,
+    "macro_f1": 0.5071694318753143,
+    "coverage": 0.5915492957746479,
+    "other_rate": 0.4084507042253521,
+    "accepted_accuracy": 0.8214285714285714
+  },
+  "limitations": "Full app-category accuracy cannot be inferred: ambiguous source labels must be independently relabelled. No LLM calls made. Historical random split contains repeated texts."
+}

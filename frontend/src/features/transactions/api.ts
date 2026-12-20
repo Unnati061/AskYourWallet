@@ -12,11 +12,11 @@ import type {
  * validates `type` against a pattern and `start_date` as a date, so `type=""`
  * would come back as a 422 instead of "no filter".
  */
-function toParams(filters: TransactionFilters): Record<string, string | number> {
-  const params: Record<string, string | number> = {};
+function toParams(filters: TransactionFilters): Record<string, string | number | boolean> {
+  const params: Record<string, string | number | boolean> = {};
   for (const [key, value] of Object.entries(filters)) {
     if (value === undefined || value === null || value === "") continue;
-    params[key] = value as string | number;
+    params[key] = value as string | number | boolean;
   }
   return params;
 }
@@ -42,6 +42,19 @@ export async function updateTransaction(
 
 export async function deleteTransaction(id: string): Promise<void> {
   await api.delete(`/transactions/${id}`);
+}
+
+export async function forgetCategoryMemory(): Promise<void> {
+  await api.delete('/transactions/category-memory');
+}
+
+export async function fetchCategorySuggestions(description: string, type: 'income' | 'expense'): Promise<{categories: string[]; explanations: Record<string,string>}> {
+  const { data } = await api.post<{ categories: string[]; explanations: Record<string,string> }>('/transactions/category-suggestions', { description, type });
+  return data;
+}
+
+export async function bulkReviewTransactions(ids: string[], category: string, remember: boolean): Promise<void> {
+  await api.post('/transactions/bulk-review', { items: ids.map((id) => ({ id, category })), remember_category: remember, training_consent: false });
 }
 
 /**

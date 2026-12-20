@@ -1,5 +1,36 @@
 # Selective transaction classifier
 
+Final application verification and controlled-demo readiness:
+[FINAL_VERIFICATION.md](../../docs/FINAL_VERIFICATION.md). This verification changes no
+model, weights, thresholds or automatic-coverage claims.
+
+Latest product phase: [engineering results](../../docs/ENGINEERING_RESULTS.md). A new
+embedding-neighbor retrieval experiment failed to improve useful coverage and was rejected.
+Automatic decisions are unchanged; review explanations, bulk confirmation and backend/assistant
+reliability were improved. Reproduction and resource profiles are linked in that report.
+
+Latest focused phase: [cold_start/README.md](cold_start/README.md). The automatic classifier
+is unchanged; a separate small numeric-JSON ranking profile offers top-3 hints for user review.
+No lower automatic threshold or new unverified Indian dataset was adopted. Full validation-only
+metrics, dataset licensing/provenance and the limits of suggestion recall are documented there.
+
+Latest implementation: [engineering/README.md](engineering/README.md) compares actual Linear
+SVM, MiniLM embeddings and agreement hybrids, explains the compact-runtime decision, and
+documents private contextual preferences, correction consent, Indian rules and full-pipeline
+sequential-feedback evaluation. These results remain exploratory/synthetic, not real Indian
+banking accuracy. New tables require the additive local migration, applied by `run-dev.cmd`.
+
+Final focused update: [threshold check and Needs Review workflow](refinement/REVIEW_WORKFLOW.md).
+No lower-threshold candidate passed the validation confirmation reliability check; the model
+remains unchanged. Runtime uncertainty is now NULL/Needs Review, distinct from explicit Other.
+
+The current local pipeline uses conservative context rules and one bank-description Naive Bayes
+model at a validation-selected .99 threshold. The household classifier is retained for audits
+only. Read [refinement/README.md](refinement/README.md) for current results, validation selection,
+reserved final evaluation, per-category metrics and limitations. [AUDIT.md](AUDIT.md) describes
+the superseded two-model pipeline. The sections below describe the historical household
+artifact; their metrics are not current end-to-end performance.
+
 The app ships a retrained Logistic Regression model using **note/description text only**.
 It does not require subcategory, payment mode, amount, or currency. The original supplied
 pickle is not executed or shipped. Inference reads numeric JSON using the existing NumPy

@@ -103,6 +103,7 @@ export function TransactionFilters({
           onChange={(event) => set("category", event.target.value)}
         >
           <option value="">All categories</option>
+          <option value="__needs_review__">Needs review</option>
           {categories.map((category) => (
             <option key={category.name} value={category.name}>
               {category.name}

@@ -173,7 +173,8 @@ export function SettingsPage() {
               <p className="text-xs text-muted-foreground">
                 Answers are built from four read-only lookups against your own rows —
                 transactions, spending by category, budget status and monthly trend. The model
-                never sees the database and never reports a figure it did not look up.
+                receives scoped results rather than direct database access. Numerical support
+                checks reduce unsupported figures; verify important conclusions against your ledger.
               </p>
             </div>
           ) : (

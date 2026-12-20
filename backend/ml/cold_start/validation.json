@@ -1,0 +1,1290 @@
+{
+  "dataset_sha256": "0424aed6e76f74a5b3b1ff61ccec43bc321622e6806da353b910b3b2c8108f6e",
+  "train_rows": 6309,
+  "validation_rows": 4463,
+  "new_normalization_cross_partition_overlaps_suppressed": 0,
+  "models": [
+    {
+      "name": "existing_nb",
+      "automatic": {
+        "rows": 4463,
+        "accuracy": 0.17320188214205692,
+        "macro_f1": 0.2530408392144182,
+        "coverage": 0.17409814026439616,
+        "other_rate": 0.8259018597356038,
+        "accepted_accuracy": 0.9948519948519948
+      },
+      "incorrect": 4,
+      "raw_model_accuracy": 0.42482634998879676,
+      "suggestions": [
+        {
+          "min_top3_mass": 0,
+          "offered": 3557,
+          "uncertain_rows": 3686,
+          "offer_rate": 0.965002712967987,
+          "top3_recall_all_uncertain": 0.5081389039609333,
+          "conditional_hit_rate": 0.5265673320213663
+        },
+        {
+          "min_top3_mass": 0.5,
+          "offered": 2918,
+          "uncertain_rows": 3686,
+          "offer_rate": 0.7916440586001086,
+          "top3_recall_all_uncertain": 0.4503526858383071,
+          "conditional_hit_rate": 0.568882796435915
+        },
+        {
+          "min_top3_mass": 0.7,
+          "offered": 1258,
+          "uncertain_rows": 3686,
+          "offer_rate": 0.34129137276180144,
+          "top3_recall_all_uncertain": 0.275366250678242,
+          "conditional_hit_rate": 0.8068362480127186
+        }
+      ],
+      "category_diagnostics": {
+        "Dining": {
+          "rows": 407,
+          "no_known_features": 17,
+          "raw_top1_correct": 171,
+          "top3_correct": 313,
+          "assigned": 0
+        },
+        "Education": {
+          "rows": 244,
+          "no_known_features": 10,
+          "raw_top1_correct": 10,
+          "top3_correct": 28,
+          "assigned": 2
+        },
+        "Entertainment": {
+          "rows": 393,
+          "no_known_features": 14,
+          "raw_top1_correct": 60,
+          "top3_correct": 154,
+          "assigned": 2
+        },
+        "Groceries": {
+          "rows": 457,
+          "no_known_features": 20,
+          "raw_top1_correct": 179,
+          "top3_correct": 317,
+          "assigned": 0
+        },
+        "Healthcare": {
+          "rows": 302,
+          "no_known_features": 7,
+          "raw_top1_correct": 151,
+          "top3_correct": 166,
+          "assigned": 139
+        },
+        "Housing": {
+          "rows": 122,
+          "no_known_features": 0,
+          "raw_top1_correct": 121,
+          "top3_correct": 121,
+          "assigned": 104
+        },
+        "Insurance": {
+          "rows": 235,
+          "no_known_features": 3,
+          "raw_top1_correct": 167,
+          "top3_correct": 207,
+          "assigned": 30
+        },
+        "Personal Care": {
+          "rows": 475,
+          "no_known_features": 7,
+          "raw_top1_correct": 216,
+          "top3_correct": 303,
+          "assigned": 0
+        },
+        "Shopping": {
+          "rows": 177,
+          "no_known_features": 20,
+          "raw_top1_correct": 22,
+          "top3_correct": 42,
+          "assigned": 2
+        },
+        "Subscriptions": {
+          "rows": 527,
+          "no_known_features": 17,
+          "raw_top1_correct": 66,
+          "top3_correct": 93,
+          "assigned": 4
+        },
+        "Transfer": {
+          "rows": 392,
+          "no_known_features": 2,
+          "raw_top1_correct": 387,
+          "top3_correct": 388,
+          "assigned": 354
+        },
+        "Transport": {
+          "rows": 204,
+          "no_known_features": 8,
+          "raw_top1_correct": 79,
+          "top3_correct": 142,
+          "assigned": 4
+        },
+        "Travel": {
+          "rows": 253,
+          "no_known_features": 3,
+          "raw_top1_correct": 67,
+          "top3_correct": 133,
+          "assigned": 27
+        },
+        "Utilities": {
+          "rows": 275,
+          "no_known_features": 3,
+          "raw_top1_correct": 183,
+          "top3_correct": 200,
+          "assigned": 109
+        }
+      },
+      "per_category": {
+        "Dining": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 407.0
+        },
+        "Education": {
+          "precision": 1.0,
+          "recall": 0.00819672131147541,
+          "f1-score": 0.016260162601626018,
+          "support": 244.0
+        },
+        "Entertainment": {
+          "precision": 1.0,
+          "recall": 0.005089058524173028,
+          "f1-score": 0.010126582278481013,
+          "support": 393.0
+        },
+        "Groceries": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 457.0
+        },
+        "Healthcare": {
+          "precision": 0.9858156028368794,
+          "recall": 0.4602649006622517,
+          "f1-score": 0.6275395033860045,
+          "support": 302.0
+        },
+        "Housing": {
+          "precision": 0.9904761904761905,
+          "recall": 0.8524590163934426,
+          "f1-score": 0.9162995594713657,
+          "support": 122.0
+        },
+        "Insurance": {
+          "precision": 1.0,
+          "recall": 0.1276595744680851,
+          "f1-score": 0.22641509433962265,
+          "support": 235.0
+        },
+        "Personal Care": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 475.0
+        },
+        "Shopping": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 177.0
+        },
+        "Subscriptions": {
+          "precision": 1.0,
+          "recall": 0.007590132827324478,
+          "f1-score": 0.015065913370998116,
+          "support": 527.0
+        },
+        "Transfer": {
+          "precision": 0.9971830985915493,
+          "recall": 0.9030612244897959,
+          "f1-score": 0.9477911646586346,
+          "support": 392.0
+        },
+        "Transport": {
+          "precision": 1.0,
+          "recall": 0.014705882352941176,
+          "f1-score": 0.028985507246376812,
+          "support": 204.0
+        },
+        "Travel": {
+          "precision": 1.0,
+          "recall": 0.10276679841897234,
+          "f1-score": 0.1863799283154122,
+          "support": 253.0
+        },
+        "Utilities": {
+          "precision": 1.0,
+          "recall": 0.39636363636363636,
+          "f1-score": 0.5677083333333334,
+          "support": 275.0
+        },
+        "micro avg": {
+          "precision": 0.9948519948519948,
+          "recall": 0.17320188214205692,
+          "f1-score": 0.2950381679389313,
+          "support": 4463.0
+        },
+        "macro avg": {
+          "precision": 0.7123910637074727,
+          "recall": 0.20558263898657841,
+          "f1-score": 0.2530408392144182,
+          "support": 4463.0
+        },
+        "weighted avg": {
+          "precision": 0.6588505897250101,
+          "recall": 0.17320188214205692,
+          "f1-score": 0.2131124982880481,
+          "support": 4463.0
+        }
+      }
+    },
+    {
+      "name": "address_clean_nb",
+      "automatic": {
+        "rows": 4463,
+        "accuracy": 0.09926058704907013,
+        "macro_f1": 0.19275551193329665,
+        "coverage": 0.09993278064082456,
+        "other_rate": 0.9000672193591754,
+        "accepted_accuracy": 0.9932735426008968
+      },
+      "incorrect": 3,
+      "raw_model_accuracy": 0.5254313242213757,
+      "suggestions": [
+        {
+          "min_top3_mass": 0,
+          "offered": 2663,
+          "uncertain_rows": 3686,
+          "offer_rate": 0.7224633749321758,
+          "top3_recall_all_uncertain": 0.5303852414541509,
+          "conditional_hit_rate": 0.7341344348479159
+        },
+        {
+          "min_top3_mass": 0.5,
+          "offered": 2640,
+          "uncertain_rows": 3686,
+          "offer_rate": 0.716223548562127,
+          "top3_recall_all_uncertain": 0.5271296798697775,
+          "conditional_hit_rate": 0.7359848484848485
+        },
+        {
+          "min_top3_mass": 0.7,
+          "offered": 1851,
+          "uncertain_rows": 3686,
+          "offer_rate": 0.5021703743895822,
+          "top3_recall_all_uncertain": 0.4175257731958763,
+          "conditional_hit_rate": 0.8314424635332253
+        }
+      ],
+      "category_diagnostics": {
+        "Dining": {
+          "rows": 407,
+          "no_known_features": 87,
+          "raw_top1_correct": 157,
+          "top3_correct": 266,
+          "assigned": 0
+        },
+        "Education": {
+          "rows": 244,
+          "no_known_features": 128,
+          "raw_top1_correct": 10,
+          "top3_correct": 20,
+          "assigned": 2
+        },
+        "Entertainment": {
+          "rows": 393,
+          "no_known_features": 155,
+          "raw_top1_correct": 76,
+          "top3_correct": 122,
+          "assigned": 2
+        },
+        "Groceries": {
+          "rows": 457,
+          "no_known_features": 132,
+          "raw_top1_correct": 138,
+          "top3_correct": 279,
+          "assigned": 0
+        },
+        "Healthcare": {
+          "rows": 302,
+          "no_known_features": 64,
+          "raw_top1_correct": 155,
+          "top3_correct": 163,
+          "assigned": 139
+        },
+        "Housing": {
+          "rows": 122,
+          "no_known_features": 1,
+          "raw_top1_correct": 121,
+          "top3_correct": 121,
+          "assigned": 97
+        },
+        "Insurance": {
+          "rows": 235,
+          "no_known_features": 75,
+          "raw_top1_correct": 125,
+          "top3_correct": 136,
+          "assigned": 27
+        },
+        "Personal Care": {
+          "rows": 475,
+          "no_known_features": 135,
+          "raw_top1_correct": 214,
+          "top3_correct": 251,
+          "assigned": 0
+        },
+        "Shopping": {
+          "rows": 177,
+          "no_known_features": 84,
+          "raw_top1_correct": 22,
+          "top3_correct": 39,
+          "assigned": 2
+        },
+        "Subscriptions": {
+          "rows": 527,
+          "no_known_features": 29,
+          "raw_top1_correct": 453,
+          "top3_correct": 459,
+          "assigned": 0
+        },
+        "Transfer": {
+          "rows": 392,
+          "no_known_features": 2,
+          "raw_top1_correct": 379,
+          "top3_correct": 386,
+          "assigned": 58
+        },
+        "Transport": {
+          "rows": 204,
+          "no_known_features": 35,
+          "raw_top1_correct": 102,
+          "top3_correct": 140,
+          "assigned": 2
+        },
+        "Travel": {
+          "rows": 253,
+          "no_known_features": 43,
+          "raw_top1_correct": 86,
+          "top3_correct": 122,
+          "assigned": 27
+        },
+        "Utilities": {
+          "rows": 275,
+          "no_known_features": 75,
+          "raw_top1_correct": 175,
+          "top3_correct": 181,
+          "assigned": 90
+        }
+      },
+      "per_category": {
+        "Dining": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 407.0
+        },
+        "Education": {
+          "precision": 1.0,
+          "recall": 0.00819672131147541,
+          "f1-score": 0.016260162601626018,
+          "support": 244.0
+        },
+        "Entertainment": {
+          "precision": 1.0,
+          "recall": 0.005089058524173028,
+          "f1-score": 0.010126582278481013,
+          "support": 393.0
+        },
+        "Groceries": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 457.0
+        },
+        "Healthcare": {
+          "precision": 0.9858156028368794,
+          "recall": 0.4602649006622517,
+          "f1-score": 0.6275395033860045,
+          "support": 302.0
+        },
+        "Housing": {
+          "precision": 0.9897959183673469,
+          "recall": 0.7950819672131147,
+          "f1-score": 0.8818181818181818,
+          "support": 122.0
+        },
+        "Insurance": {
+          "precision": 1.0,
+          "recall": 0.1148936170212766,
+          "f1-score": 0.20610687022900764,
+          "support": 235.0
+        },
+        "Personal Care": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 475.0
+        },
+        "Shopping": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 177.0
+        },
+        "Subscriptions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 527.0
+        },
+        "Transfer": {
+          "precision": 1.0,
+          "recall": 0.14795918367346939,
+          "f1-score": 0.2577777777777778,
+          "support": 392.0
+        },
+        "Transport": {
+          "precision": 1.0,
+          "recall": 0.00980392156862745,
+          "f1-score": 0.019417475728155338,
+          "support": 204.0
+        },
+        "Travel": {
+          "precision": 1.0,
+          "recall": 0.10276679841897234,
+          "f1-score": 0.1863799283154122,
+          "support": 253.0
+        },
+        "Utilities": {
+          "precision": 1.0,
+          "recall": 0.32727272727272727,
+          "f1-score": 0.4931506849315068,
+          "support": 275.0
+        },
+        "micro avg": {
+          "precision": 0.9932735426008968,
+          "recall": 0.09926058704907013,
+          "f1-score": 0.1804848237930332,
+          "support": 4463.0
+        },
+        "macro avg": {
+          "precision": 0.6411151086574447,
+          "recall": 0.140809206833292,
+          "f1-score": 0.19275551193329665,
+          "support": 4463.0
+        },
+        "weighted avg": {
+          "precision": 0.540997404010207,
+          "recall": 0.09926058704907013,
+          "f1-score": 0.14368400254892322,
+          "support": 4463.0
+        }
+      },
+      "export_max_probability_error": 3.552713678800501e-15
+    },
+    {
+      "name": "address_clean_complement_nb",
+      "automatic": {
+        "rows": 4463,
+        "accuracy": 0.07595787586825005,
+        "macro_f1": 0.15515690333693968,
+        "coverage": 0.07663006946000449,
+        "other_rate": 0.9233699305399955,
+        "accepted_accuracy": 0.9912280701754386
+      },
+      "incorrect": 3,
+      "raw_model_accuracy": 0.5254313242213757,
+      "suggestions": [
+        {
+          "min_top3_mass": 0,
+          "offered": 2663,
+          "uncertain_rows": 3686,
+          "offer_rate": 0.7224633749321758,
+          "top3_recall_all_uncertain": 0.5141074335322843,
+          "conditional_hit_rate": 0.7116034547502816
+        },
+        {
+          "min_top3_mass": 0.5,
+          "offered": 704,
+          "uncertain_rows": 3686,
+          "offer_rate": 0.19099294628323385,
+          "top3_recall_all_uncertain": 0.17878459034183397,
+          "conditional_hit_rate": 0.9360795454545454
+        },
+        {
+          "min_top3_mass": 0.7,
+          "offered": 185,
+          "uncertain_rows": 3686,
+          "offer_rate": 0.050189907759088444,
+          "top3_recall_all_uncertain": 0.050189907759088444,
+          "conditional_hit_rate": 1.0
+        }
+      ],
+      "category_diagnostics": {
+        "Dining": {
+          "rows": 407,
+          "no_known_features": 87,
+          "raw_top1_correct": 169,
+          "top3_correct": 258,
+          "assigned": 0
+        },
+        "Education": {
+          "rows": 244,
+          "no_known_features": 128,
+          "raw_top1_correct": 18,
+          "top3_correct": 23,
+          "assigned": 2
+        },
+        "Entertainment": {
+          "rows": 393,
+          "no_known_features": 155,
+          "raw_top1_correct": 80,
+          "top3_correct": 132,
+          "assigned": 0
+        },
+        "Groceries": {
+          "rows": 457,
+          "no_known_features": 132,
+          "raw_top1_correct": 132,
+          "top3_correct": 201,
+          "assigned": 0
+        },
+        "Healthcare": {
+          "rows": 302,
+          "no_known_features": 64,
+          "raw_top1_correct": 159,
+          "top3_correct": 169,
+          "assigned": 139
+        },
+        "Housing": {
+          "rows": 122,
+          "no_known_features": 1,
+          "raw_top1_correct": 121,
+          "top3_correct": 121,
+          "assigned": 93
+        },
+        "Insurance": {
+          "rows": 235,
+          "no_known_features": 75,
+          "raw_top1_correct": 126,
+          "top3_correct": 137,
+          "assigned": 10
+        },
+        "Personal Care": {
+          "rows": 475,
+          "no_known_features": 135,
+          "raw_top1_correct": 232,
+          "top3_correct": 259,
+          "assigned": 0
+        },
+        "Shopping": {
+          "rows": 177,
+          "no_known_features": 84,
+          "raw_top1_correct": 22,
+          "top3_correct": 46,
+          "assigned": 2
+        },
+        "Subscriptions": {
+          "rows": 527,
+          "no_known_features": 29,
+          "raw_top1_correct": 454,
+          "top3_correct": 478,
+          "assigned": 0
+        },
+        "Transfer": {
+          "rows": 392,
+          "no_known_features": 2,
+          "raw_top1_correct": 378,
+          "top3_correct": 387,
+          "assigned": 0
+        },
+        "Transport": {
+          "rows": 204,
+          "no_known_features": 35,
+          "raw_top1_correct": 106,
+          "top3_correct": 126,
+          "assigned": 0
+        },
+        "Travel": {
+          "rows": 253,
+          "no_known_features": 43,
+          "raw_top1_correct": 83,
+          "top3_correct": 106,
+          "assigned": 26
+        },
+        "Utilities": {
+          "rows": 275,
+          "no_known_features": 75,
+          "raw_top1_correct": 178,
+          "top3_correct": 182,
+          "assigned": 70
+        }
+      },
+      "per_category": {
+        "Dining": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 407.0
+        },
+        "Education": {
+          "precision": 1.0,
+          "recall": 0.00819672131147541,
+          "f1-score": 0.016260162601626018,
+          "support": 244.0
+        },
+        "Entertainment": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 393.0
+        },
+        "Groceries": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 457.0
+        },
+        "Healthcare": {
+          "precision": 0.9858156028368794,
+          "recall": 0.4602649006622517,
+          "f1-score": 0.6275395033860045,
+          "support": 302.0
+        },
+        "Housing": {
+          "precision": 0.9893617021276596,
+          "recall": 0.7622950819672131,
+          "f1-score": 0.8611111111111112,
+          "support": 122.0
+        },
+        "Insurance": {
+          "precision": 1.0,
+          "recall": 0.0425531914893617,
+          "f1-score": 0.08163265306122448,
+          "support": 235.0
+        },
+        "Personal Care": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 475.0
+        },
+        "Shopping": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 177.0
+        },
+        "Subscriptions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 527.0
+        },
+        "Transfer": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 392.0
+        },
+        "Transport": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 204.0
+        },
+        "Travel": {
+          "precision": 1.0,
+          "recall": 0.09881422924901186,
+          "f1-score": 0.17985611510791366,
+          "support": 253.0
+        },
+        "Utilities": {
+          "precision": 1.0,
+          "recall": 0.2545454545454545,
+          "f1-score": 0.4057971014492754,
+          "support": 275.0
+        },
+        "micro avg": {
+          "precision": 0.9912280701754386,
+          "recall": 0.07595787586825005,
+          "f1-score": 0.14110301768990635,
+          "support": 4463.0
+        },
+        "macro avg": {
+          "precision": 0.4267983789260385,
+          "recall": 0.1161906842303406,
+          "f1-score": 0.15515690333693968,
+          "support": 4463.0
+        },
+        "weighted avg": {
+          "precision": 0.31938571358196555,
+          "recall": 0.07595787586825005,
+          "f1-score": 0.10639064278359092,
+          "support": 4463.0
+        }
+      }
+    }
+  ],
+  "runtime_automatic_parity": true,
+  "runtime_suggestion_parity": true,
+  "suggestion_per_category": {
+    "Dining": {
+      "uncertain_rows": 407,
+      "offered": 320,
+      "hits": 266,
+      "top3_recall": 0.6535626535626535
+    },
+    "Education": {
+      "uncertain_rows": 242,
+      "offered": 110,
+      "hits": 14,
+      "top3_recall": 0.05785123966942149
+    },
+    "Entertainment": {
+      "uncertain_rows": 391,
+      "offered": 228,
+      "hits": 114,
+      "top3_recall": 0.2915601023017903
+    },
+    "Groceries": {
+      "uncertain_rows": 457,
+      "offered": 321,
+      "hits": 277,
+      "top3_recall": 0.6061269146608315
+    },
+    "Healthcare": {
+      "uncertain_rows": 163,
+      "offered": 113,
+      "hits": 60,
+      "top3_recall": 0.36809815950920244
+    },
+    "Housing": {
+      "uncertain_rows": 18,
+      "offered": 17,
+      "hits": 17,
+      "top3_recall": 0.9444444444444444
+    },
+    "Insurance": {
+      "uncertain_rows": 205,
+      "offered": 129,
+      "hits": 106,
+      "top3_recall": 0.5170731707317073
+    },
+    "Personal Care": {
+      "uncertain_rows": 475,
+      "offered": 339,
+      "hits": 251,
+      "top3_recall": 0.5284210526315789
+    },
+    "Shopping": {
+      "uncertain_rows": 175,
+      "offered": 91,
+      "hits": 38,
+      "top3_recall": 0.21714285714285714
+    },
+    "Subscriptions": {
+      "uncertain_rows": 523,
+      "offered": 490,
+      "hits": 455,
+      "top3_recall": 0.869980879541109
+    },
+    "Transfer": {
+      "uncertain_rows": 38,
+      "offered": 36,
+      "hits": 32,
+      "top3_recall": 0.8421052631578947
+    },
+    "Transport": {
+      "uncertain_rows": 200,
+      "offered": 165,
+      "hits": 137,
+      "top3_recall": 0.685
+    },
+    "Travel": {
+      "uncertain_rows": 226,
+      "offered": 183,
+      "hits": 95,
+      "top3_recall": 0.42035398230088494
+    },
+    "Utilities": {
+      "uncertain_rows": 166,
+      "offered": 98,
+      "hits": 81,
+      "top3_recall": 0.4879518072289157
+    }
+  },
+  "new_preparation_threshold_checks": [
+    {
+      "model": "address_clean_nb",
+      "global_candidates": [
+        {
+          "threshold": 0.5,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.4852809991079393,
+            "macro_f1": 0.5131729167385123,
+            "coverage": 0.5490633363068689,
+            "other_rate": 0.4509366636931311,
+            "accepted_accuracy": 0.8838342810722989,
+            "incorrect": 143
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.4389914452949122,
+            "macro_f1": 0.5130093802142331,
+            "coverage": 0.5470508779828905,
+            "other_rate": 0.4529491220171094,
+            "accepted_accuracy": 0.8024691358024691,
+            "incorrect": 240
+          }
+        },
+        {
+          "threshold": 0.6,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.4469223907225691,
+            "macro_f1": 0.4870188572411789,
+            "coverage": 0.4857270294380018,
+            "other_rate": 0.5142729705619982,
+            "accepted_accuracy": 0.9201101928374655,
+            "incorrect": 87
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.4061233678523188,
+            "macro_f1": 0.4895084032239216,
+            "coverage": 0.4930211616389014,
+            "other_rate": 0.5069788383610986,
+            "accepted_accuracy": 0.8237442922374429,
+            "incorrect": 193
+          }
+        },
+        {
+          "threshold": 0.7,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.42283675289919714,
+            "macro_f1": 0.46656929902763117,
+            "coverage": 0.4322033898305085,
+            "other_rate": 0.5677966101694916,
+            "accepted_accuracy": 0.978328173374613,
+            "incorrect": 21
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.34669067987393065,
+            "macro_f1": 0.44557446637789955,
+            "coverage": 0.4029716343989194,
+            "other_rate": 0.5970283656010806,
+            "accepted_accuracy": 0.8603351955307262,
+            "incorrect": 125
+          }
+        },
+        {
+          "threshold": 0.8,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.3991971454058876,
+            "macro_f1": 0.43956685227804915,
+            "coverage": 0.4000892060660125,
+            "other_rate": 0.5999107939339875,
+            "accepted_accuracy": 0.9977703455964325,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.2859072489869428,
+            "macro_f1": 0.4049234206154117,
+            "coverage": 0.31877532642953627,
+            "other_rate": 0.6812246735704638,
+            "accepted_accuracy": 0.8968926553672316,
+            "incorrect": 73
+          }
+        },
+        {
+          "threshold": 0.9,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.1784121320249777,
+            "macro_f1": 0.3122780852017441,
+            "coverage": 0.1793041926851026,
+            "other_rate": 0.8206958073148974,
+            "accepted_accuracy": 0.9950248756218906,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.16028815848716793,
+            "macro_f1": 0.2757434323434134,
+            "coverage": 0.1625393966681675,
+            "other_rate": 0.8374606033318325,
+            "accepted_accuracy": 0.9861495844875346,
+            "incorrect": 5
+          }
+        },
+        {
+          "threshold": 0.95,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.1462979482604817,
+            "macro_f1": 0.26520743460088797,
+            "coverage": 0.1471900089206066,
+            "other_rate": 0.8528099910793934,
+            "accepted_accuracy": 0.9939393939393939,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.11571364250337686,
+            "macro_f1": 0.22529802295643644,
+            "coverage": 0.11616389013957677,
+            "other_rate": 0.8838361098604233,
+            "accepted_accuracy": 0.9961240310077519,
+            "incorrect": 1
+          }
+        },
+        {
+          "threshold": 0.98,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.1409455842997324,
+            "macro_f1": 0.25853738726605857,
+            "coverage": 0.14183764495985726,
+            "other_rate": 0.8581623550401427,
+            "accepted_accuracy": 0.9937106918238994,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.08014407924358397,
+            "macro_f1": 0.16582526026387087,
+            "coverage": 0.08059432687978388,
+            "other_rate": 0.9194056731202161,
+            "accepted_accuracy": 0.994413407821229,
+            "incorrect": 1
+          }
+        },
+        {
+          "threshold": 0.99,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.1311329170383586,
+            "macro_f1": 0.24025467706473544,
+            "coverage": 0.1320249776984835,
+            "other_rate": 0.8679750223015165,
+            "accepted_accuracy": 0.9932432432432432,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.06708689779378658,
+            "macro_f1": 0.1485610219093318,
+            "coverage": 0.0675371454299865,
+            "other_rate": 0.9324628545700135,
+            "accepted_accuracy": 0.9933333333333333,
+            "incorrect": 1
+          }
+        }
+      ],
+      "tuning_selected_global": {
+        "threshold": 0.7,
+        "tuning": {
+          "rows": 2242,
+          "accuracy": 0.42283675289919714,
+          "macro_f1": 0.46656929902763117,
+          "coverage": 0.4322033898305085,
+          "other_rate": 0.5677966101694916,
+          "accepted_accuracy": 0.978328173374613,
+          "incorrect": 21
+        },
+        "confirmation": {
+          "rows": 2221,
+          "accuracy": 0.34669067987393065,
+          "macro_f1": 0.44557446637789955,
+          "coverage": 0.4029716343989194,
+          "other_rate": 0.5970283656010806,
+          "accepted_accuracy": 0.8603351955307262,
+          "incorrect": 125
+        }
+      },
+      "category_thresholds": {
+        "Dining": 0.6,
+        "Education": 1.01,
+        "Entertainment": 1.01,
+        "Groceries": 1.01,
+        "Healthcare": 0.5,
+        "Housing": 1.01,
+        "Insurance": 1.01,
+        "Personal Care": 0.7,
+        "Shopping": 1.01,
+        "Subscriptions": 0.7,
+        "Transfer": 0.6,
+        "Transport": 1.01,
+        "Travel": 1.01,
+        "Utilities": 0.7
+      },
+      "category_tuning": {
+        "rows": 2242,
+        "accuracy": 0.40544157002676184,
+        "macro_f1": 0.41160588275253185,
+        "coverage": 0.4072256913470116,
+        "other_rate": 0.5927743086529884,
+        "accepted_accuracy": 0.9956188389923329,
+        "incorrect": 4
+      },
+      "category_confirmation": {
+        "rows": 2221,
+        "accuracy": 0.27465105808194507,
+        "macro_f1": 0.3166506710274808,
+        "coverage": 0.3169743358847366,
+        "other_rate": 0.6830256641152634,
+        "accepted_accuracy": 0.8664772727272727,
+        "incorrect": 94
+      }
+    },
+    {
+      "model": "address_clean_complement_nb",
+      "global_candidates": [
+        {
+          "threshold": 0.5,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.21543264942016058,
+            "macro_f1": 0.351199913311627,
+            "coverage": 0.21632471008028545,
+            "other_rate": 0.7836752899197146,
+            "accepted_accuracy": 0.9958762886597938,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.20261143628995948,
+            "macro_f1": 0.3358864813510764,
+            "coverage": 0.2206213417379559,
+            "other_rate": 0.7793786582620441,
+            "accepted_accuracy": 0.9183673469387755,
+            "incorrect": 40
+          }
+        },
+        {
+          "threshold": 0.6,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.1935771632471008,
+            "macro_f1": 0.32173527518142003,
+            "coverage": 0.19446922390722568,
+            "other_rate": 0.8055307760927743,
+            "accepted_accuracy": 0.9954128440366973,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.16118865375956776,
+            "macro_f1": 0.2905067067751644,
+            "coverage": 0.16163890139576767,
+            "other_rate": 0.8383610986042324,
+            "accepted_accuracy": 0.9972144846796658,
+            "incorrect": 1
+          }
+        },
+        {
+          "threshold": 0.7,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.15655664585191792,
+            "macro_f1": 0.2788659024606512,
+            "coverage": 0.15744870651204282,
+            "other_rate": 0.8425512934879572,
+            "accepted_accuracy": 0.9943342776203966,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.11661413777577667,
+            "macro_f1": 0.22610295265810826,
+            "coverage": 0.11706438541197658,
+            "other_rate": 0.8829356145880234,
+            "accepted_accuracy": 0.9961538461538462,
+            "incorrect": 1
+          }
+        },
+        {
+          "threshold": 0.8,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.13425512934879572,
+            "macro_f1": 0.24469254801415155,
+            "coverage": 0.13514719000892061,
+            "other_rate": 0.8648528099910794,
+            "accepted_accuracy": 0.9933993399339934,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.08824853669518234,
+            "macro_f1": 0.1824591555330794,
+            "coverage": 0.08869878433138226,
+            "other_rate": 0.9113012156686178,
+            "accepted_accuracy": 0.9949238578680203,
+            "incorrect": 1
+          }
+        },
+        {
+          "threshold": 0.9,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.12756467439785907,
+            "macro_f1": 0.2319833880659641,
+            "coverage": 0.12845673505798394,
+            "other_rate": 0.8715432649420161,
+            "accepted_accuracy": 0.9930555555555556,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.060783430886987844,
+            "macro_f1": 0.13578276137192566,
+            "coverage": 0.06123367852318776,
+            "other_rate": 0.9387663214768123,
+            "accepted_accuracy": 0.9926470588235294,
+            "incorrect": 1
+          }
+        },
+        {
+          "threshold": 0.95,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.11775200713648529,
+            "macro_f1": 0.20707667791492917,
+            "coverage": 0.11864406779661017,
+            "other_rate": 0.8813559322033898,
+            "accepted_accuracy": 0.9924812030075187,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.049527239981990094,
+            "macro_f1": 0.1228987515919132,
+            "coverage": 0.04997748761819001,
+            "other_rate": 0.95002251238181,
+            "accepted_accuracy": 0.990990990990991,
+            "incorrect": 1
+          }
+        },
+        {
+          "threshold": 0.98,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.11373773416592328,
+            "macro_f1": 0.1937127732425543,
+            "coverage": 0.11462979482604817,
+            "other_rate": 0.8853702051739518,
+            "accepted_accuracy": 0.9922178988326849,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.043674020711391266,
+            "macro_f1": 0.11447039444548086,
+            "coverage": 0.04412426834759117,
+            "other_rate": 0.9558757316524088,
+            "accepted_accuracy": 0.9897959183673469,
+            "incorrect": 1
+          }
+        },
+        {
+          "threshold": 0.99,
+          "tuning": {
+            "rows": 2242,
+            "accuracy": 0.11061552185548618,
+            "macro_f1": 0.1783281578579389,
+            "coverage": 0.11150758251561106,
+            "other_rate": 0.8884924174843889,
+            "accepted_accuracy": 0.992,
+            "incorrect": 2
+          },
+          "confirmation": {
+            "rows": 2221,
+            "accuracy": 0.04097253489419181,
+            "macro_f1": 0.11080244945057016,
+            "coverage": 0.041422782530391715,
+            "other_rate": 0.9585772174696083,
+            "accepted_accuracy": 0.9891304347826086,
+            "incorrect": 1
+          }
+        }
+      ],
+      "tuning_selected_global": {
+        "threshold": 0.5,
+        "tuning": {
+          "rows": 2242,
+          "accuracy": 0.21543264942016058,
+          "macro_f1": 0.351199913311627,
+          "coverage": 0.21632471008028545,
+          "other_rate": 0.7836752899197146,
+          "accepted_accuracy": 0.9958762886597938,
+          "incorrect": 2
+        },
+        "confirmation": {
+          "rows": 2221,
+          "accuracy": 0.20261143628995948,
+          "macro_f1": 0.3358864813510764,
+          "coverage": 0.2206213417379559,
+          "other_rate": 0.7793786582620441,
+          "accepted_accuracy": 0.9183673469387755,
+          "incorrect": 40
+        }
+      },
+      "category_thresholds": {
+        "Dining": 0.5,
+        "Education": 1.01,
+        "Entertainment": 1.01,
+        "Groceries": 1.01,
+        "Healthcare": 1.01,
+        "Housing": 1.01,
+        "Insurance": 1.01,
+        "Personal Care": 0.5,
+        "Shopping": 1.01,
+        "Subscriptions": 1.01,
+        "Transfer": 0.5,
+        "Transport": 1.01,
+        "Travel": 1.01,
+        "Utilities": 1.01
+      },
+      "category_tuning": {
+        "rows": 2242,
+        "accuracy": 0.1855486173059768,
+        "macro_f1": 0.3076641722729892,
+        "coverage": 0.1864406779661017,
+        "other_rate": 0.8135593220338984,
+        "accepted_accuracy": 0.9952153110047847,
+        "incorrect": 2
+      },
+      "category_confirmation": {
+        "rows": 2221,
+        "accuracy": 0.1080594326879784,
+        "macro_f1": 0.17194158205709406,
+        "coverage": 0.1089599279603782,
+        "other_rate": 0.8910400720396218,
+        "accepted_accuracy": 0.9917355371900827,
+        "incorrect": 2
+      }
+    }
+  ],
+  "decision": "Do not change automatic model unless new preparation improves coverage by >=2pp at >=95% assigned accuracy. Suggestions require user confirmation and do not count as automatic coverage.",
+  "limitations": [
+    "Reused synthetic validation only, not independent final or real Indian performance.",
+    "Top-3 hit rate is not a measured reduction in review time.",
+    "No amount/MCC features available; adding these without labels would not be supported."
+  ]
+}

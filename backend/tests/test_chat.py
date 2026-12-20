@@ -149,7 +149,9 @@ async def test_get_transactions_tool_filters_and_clamps(auth_client, db_session)
 async def test_get_budget_status_tool_with_and_without_budgets(auth_client, db_session):
     user_id = await seed_month(auth_client)
 
-    empty = await execute_tool("get_budget_status", {"month": CURRENT_MONTH}, db_session, user_id)
+    empty = await execute_tool(
+        "get_budget_status", {"month": CURRENT_MONTH}, db_session, user_id
+    )
     assert empty["budgets"] == []
     # The note exists so the model says "no budgets set" instead of inventing one.
     assert "not set any budgets" in empty["note"]
@@ -157,7 +159,9 @@ async def test_get_budget_status_tool_with_and_without_budgets(auth_client, db_s
     await auth_client.put(
         "/api/budgets", json={"category": "Groceries", "monthly_limit": "100.00"}
     )
-    filled = await execute_tool("get_budget_status", {"month": CURRENT_MONTH}, db_session, user_id)
+    filled = await execute_tool(
+        "get_budget_status", {"month": CURRENT_MONTH}, db_session, user_id
+    )
     assert filled["over_budget_count"] == 1
     assert filled["budgets"][0] == {
         "category": "Groceries",
@@ -172,7 +176,9 @@ async def test_get_budget_status_tool_with_and_without_budgets(auth_client, db_s
 async def test_get_monthly_trend_tool_clamps_and_fills_gaps(auth_client, db_session):
     user_id = await seed_month(auth_client)
 
-    result = await execute_tool("get_monthly_trend", {"months": 999}, db_session, user_id)
+    result = await execute_tool(
+        "get_monthly_trend", {"months": 999}, db_session, user_id
+    )
     assert result["months_returned"] == 24  # MAX_TREND_MONTHS
     assert result["trend"][-1]["month"] == CURRENT_MONTH
     assert result["trend"][-1]["income"] == 3000.0
@@ -185,12 +191,14 @@ async def test_get_monthly_trend_tool_clamps_and_fills_gaps(auth_client, db_sess
     assert default_window["months_returned"] == 6
 
 
-async def test_unparseable_month_falls_back_to_the_current_month(auth_client, db_session):
+async def test_unparseable_month_does_not_silently_query_another_month(
+    auth_client, db_session
+):
     user_id = await seed_month(auth_client)
     result = await execute_tool(
         "get_spending_by_category", {"month": "last August"}, db_session, user_id
     )
-    assert result["month"] == CURRENT_MONTH
+    assert "error" in result
 
 
 async def test_tools_cannot_read_another_users_rows(auth_client, client, db_session):
@@ -198,7 +206,11 @@ async def test_tools_cannot_read_another_users_rows(auth_client, client, db_sess
 
     intruder = await client.post(
         "/api/auth/signup",
-        json={"email": "snoop@example.com", "password": "password1234", "full_name": "Snoop"},
+        json={
+            "email": "snoop@example.com",
+            "password": "password1234",
+            "full_name": "Snoop",
+        },
     )
     intruder_headers = {"Authorization": f"Bearer {intruder.json()['access_token']}"}
     intruder_id = uuid.UUID(
@@ -232,7 +244,9 @@ async def test_chat_status_reports_configuration(auth_client, monkeypatch):
 
 async def test_chat_without_a_key_explains_how_to_configure_it(auth_client):
     with patch("app.services.chat.client", None):
-        response = await auth_client.post("/api/chat", json={"message": "How much did I spend?"})
+        response = await auth_client.post(
+            "/api/chat", json={"message": "How much did I spend?"}
+        )
     assert response.status_code == 200, response.text
     body = response.json()
     assert body["grounded"] is False
@@ -245,7 +259,9 @@ async def test_chat_requires_authentication(client):
 
 
 async def test_chat_validates_the_message(auth_client):
-    assert (await auth_client.post("/api/chat", json={"message": ""})).status_code == 422
+    assert (
+        await auth_client.post("/api/chat", json={"message": ""})
+    ).status_code == 422
     too_long = await auth_client.post("/api/chat", json={"message": "x" * 2001})
     assert too_long.status_code == 422
 
@@ -261,12 +277,20 @@ async def test_chat_reports_a_provider_outage_as_503(auth_client, enable_groq):
     assert "temporarily unavailable" in response.json()["detail"]
 
 
-async def test_chat_runs_the_tool_loop_and_answers_over_real_data(auth_client, enable_groq):
+async def test_chat_runs_the_tool_loop_and_answers_over_real_data(
+    auth_client, enable_groq
+):
     await seed_month(auth_client)
-    fake = FakeGroq([
-        FakeMessage(tool_calls=[FakeToolCall("get_spending_by_category", {"month": CURRENT_MONTH})]),
-        FakeMessage(content="You spent 200.00 this month, mostly on Groceries."),
-    ])
+    fake = FakeGroq(
+        [
+            FakeMessage(
+                tool_calls=[
+                    FakeToolCall("get_spending_by_category", {"month": CURRENT_MONTH})
+                ]
+            ),
+            FakeMessage(content="You spent 200.00 this month, mostly on Groceries."),
+        ]
+    )
 
     with patch("app.services.chat.client", fake):
         response = await auth_client.post(
@@ -290,13 +314,21 @@ async def test_chat_runs_the_tool_loop_and_answers_over_real_data(auth_client, e
     assert '"total_spent": 200.0' in tool_messages[0]["content"]
 
 
-async def test_chat_forces_a_tool_call_when_the_model_tries_to_guess(auth_client, enable_groq):
+async def test_chat_forces_a_tool_call_when_the_model_tries_to_guess(
+    auth_client, enable_groq
+):
     await seed_month(auth_client)
-    fake = FakeGroq([
-        FakeMessage(content="You probably spent around 800 on groceries."),
-        FakeMessage(tool_calls=[FakeToolCall("get_spending_by_category", {"month": CURRENT_MONTH})]),
-        FakeMessage(content="You spent 150.00 on Groceries."),
-    ])
+    fake = FakeGroq(
+        [
+            FakeMessage(content="You probably spent around 800 on groceries."),
+            FakeMessage(
+                tool_calls=[
+                    FakeToolCall("get_spending_by_category", {"month": CURRENT_MONTH})
+                ]
+            ),
+            FakeMessage(content="You spent 150.00 on Groceries."),
+        ]
+    )
 
     with patch("app.services.chat.client", fake):
         response = await auth_client.post(
@@ -314,7 +346,9 @@ async def test_chat_forces_a_tool_call_when_the_model_tries_to_guess(auth_client
 
 
 async def test_chat_allows_a_plain_conversational_answer(auth_client, enable_groq):
-    fake = FakeGroq([FakeMessage(content="I can break down your spending and budgets.")])
+    fake = FakeGroq(
+        [FakeMessage(content="I can break down your spending and budgets.")]
+    )
 
     with patch("app.services.chat.client", fake):
         response = await auth_client.post(
@@ -329,7 +363,9 @@ async def test_chat_allows_a_plain_conversational_answer(auth_client, enable_gro
     assert fake.completions.calls[0]["tool_choice"] == "auto"
 
 
-async def test_chat_replays_recent_history_and_the_system_prompt(auth_client, enable_groq):
+async def test_chat_replays_recent_history_and_the_system_prompt(
+    auth_client, enable_groq
+):
     fake = FakeGroq([FakeMessage(content="Sure.")])
 
     with patch("app.services.chat.client", fake):
@@ -359,10 +395,16 @@ async def test_chat_gives_up_gracefully_when_the_model_never_stops_calling_tools
 ):
     await seed_month(auth_client)
     rounds = settings.GROQ_MAX_TOOL_ROUNDS
-    fake = FakeGroq([
-        FakeMessage(tool_calls=[FakeToolCall("get_monthly_trend", {"months": 3}, f"call_{i}")])
-        for i in range(rounds)
-    ])
+    fake = FakeGroq(
+        [
+            FakeMessage(
+                tool_calls=[
+                    FakeToolCall("get_monthly_trend", {"months": 3}, f"call_{i}")
+                ]
+            )
+            for i in range(rounds)
+        ]
+    )
 
     with patch("app.services.chat.client", fake):
         response = await auth_client.post(

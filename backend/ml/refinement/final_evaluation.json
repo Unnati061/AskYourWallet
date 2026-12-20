@@ -1,0 +1,253 @@
+{
+  "final_sha256": "52e981969f2fecfb51d8f7f3cbacd74b0bdd6ecbb746241b52bf369de6bcd376",
+  "external_unique_before_exclusions": 5935,
+  "external_evaluation_rows": 1944,
+  "final_group_count": 194,
+  "before": {
+    "rows": 1944,
+    "accuracy": 0.2736625514403292,
+    "macro_f1": 0.35875249549911725,
+    "coverage": 0.45164609053497945,
+    "other_rate": 0.5483539094650206,
+    "accepted_accuracy": 0.6059225512528473
+  },
+  "after": {
+    "rows": 1944,
+    "accuracy": 0.22119341563786007,
+    "macro_f1": 0.26074117667553326,
+    "coverage": 0.2273662551440329,
+    "other_rate": 0.772633744855967,
+    "accepted_accuracy": 0.9728506787330317
+  },
+  "runtime_csv_manual_parity": true,
+  "per_category": {
+    "Dining": {
+      "precision": 1.0,
+      "recall": 0.13440860215053763,
+      "f1-score": 0.23696682464454977,
+      "support": 186.0
+    },
+    "Education": {
+      "precision": 1.0,
+      "recall": 0.020202020202020204,
+      "f1-score": 0.039603960396039604,
+      "support": 99.0
+    },
+    "Entertainment": {
+      "precision": 1.0,
+      "recall": 0.015228426395939087,
+      "f1-score": 0.03,
+      "support": 197.0
+    },
+    "Groceries": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 118.0
+    },
+    "Healthcare": {
+      "precision": 1.0,
+      "recall": 0.5384615384615384,
+      "f1-score": 0.7,
+      "support": 156.0
+    },
+    "Housing": {
+      "precision": 1.0,
+      "recall": 0.14,
+      "f1-score": 0.24561403508771928,
+      "support": 100.0
+    },
+    "Insurance": {
+      "precision": 1.0,
+      "recall": 0.5185185185185185,
+      "f1-score": 0.6829268292682927,
+      "support": 216.0
+    },
+    "Personal Care": {
+      "precision": 1.0,
+      "recall": 0.056910569105691054,
+      "f1-score": 0.1076923076923077,
+      "support": 123.0
+    },
+    "Shopping": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 64.0
+    },
+    "Subscriptions": {
+      "precision": 1.0,
+      "recall": 0.03821656050955414,
+      "f1-score": 0.0736196319018405,
+      "support": 157.0
+    },
+    "Transfer": {
+      "precision": 0.912,
+      "recall": 0.8260869565217391,
+      "f1-score": 0.8669201520912547,
+      "support": 138.0
+    },
+    "Transport": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 84.0
+    },
+    "Travel": {
+      "precision": 1.0,
+      "recall": 0.176,
+      "f1-score": 0.29931972789115646,
+      "support": 125.0
+    },
+    "Utilities": {
+      "precision": 0.9761904761904762,
+      "recall": 0.2265193370165746,
+      "f1-score": 0.36771300448430494,
+      "support": 181.0
+    },
+    "micro avg": {
+      "precision": 0.9728506787330317,
+      "recall": 0.22119341563786007,
+      "f1-score": 0.36043587594300086,
+      "support": 1944.0
+    },
+    "macro avg": {
+      "precision": 0.7777278911564627,
+      "recall": 0.19218232349157952,
+      "f1-score": 0.26074117667553326,
+      "support": 1944.0
+    },
+    "weighted avg": {
+      "precision": 0.8547049774642367,
+      "recall": 0.22119341563786007,
+      "f1-score": 0.3002009552135839,
+      "support": 1944.0
+    }
+  },
+  "reviewed_test_before": {
+    "rows": 4097,
+    "accuracy": 0.3724676592628753,
+    "macro_f1": 0.4656052067039962,
+    "coverage": 0.5340493043690505,
+    "other_rate": 0.4659506956309495,
+    "accepted_accuracy": 0.6974405850091407
+  },
+  "reviewed_test_after": {
+    "rows": 4097,
+    "accuracy": 0.22845984866975835,
+    "macro_f1": 0.3164358691778933,
+    "coverage": 0.24041981938003418,
+    "other_rate": 0.7595801806199658,
+    "accepted_accuracy": 0.950253807106599
+  },
+  "reviewed_per_category": {
+    "Dining": {
+      "precision": 1.0,
+      "recall": 0.16379310344827586,
+      "f1-score": 0.2814814814814815,
+      "support": 464.0
+    },
+    "Education": {
+      "precision": 1.0,
+      "recall": 0.21951219512195122,
+      "f1-score": 0.36,
+      "support": 205.0
+    },
+    "Entertainment": {
+      "precision": 1.0,
+      "recall": 0.02608695652173913,
+      "f1-score": 0.05084745762711865,
+      "support": 230.0
+    },
+    "Groceries": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 277.0
+    },
+    "Healthcare": {
+      "precision": 0.9675925925925926,
+      "recall": 0.34262295081967215,
+      "f1-score": 0.5060532687651331,
+      "support": 610.0
+    },
+    "Housing": {
+      "precision": 0.9871794871794872,
+      "recall": 0.5923076923076923,
+      "f1-score": 0.7403846153846154,
+      "support": 130.0
+    },
+    "Insurance": {
+      "precision": 1.0,
+      "recall": 0.498220640569395,
+      "f1-score": 0.665083135391924,
+      "support": 281.0
+    },
+    "Personal Care": {
+      "precision": 0.8888888888888888,
+      "recall": 0.06504065040650407,
+      "f1-score": 0.12121212121212122,
+      "support": 123.0
+    },
+    "Shopping": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 276.0
+    },
+    "Subscriptions": {
+      "precision": 1.0,
+      "recall": 0.02510460251046025,
+      "f1-score": 0.04897959183673469,
+      "support": 478.0
+    },
+    "Transfer": {
+      "precision": 0.8490566037735849,
+      "recall": 0.5921052631578947,
+      "f1-score": 0.6976744186046512,
+      "support": 304.0
+    },
+    "Transport": {
+      "precision": 1.0,
+      "recall": 0.08366533864541832,
+      "f1-score": 0.15441176470588236,
+      "support": 251.0
+    },
+    "Travel": {
+      "precision": 1.0,
+      "recall": 0.06417112299465241,
+      "f1-score": 0.12060301507537688,
+      "support": 187.0
+    },
+    "Utilities": {
+      "precision": 0.9493670886075949,
+      "recall": 0.5338078291814946,
+      "f1-score": 0.683371298405467,
+      "support": 281.0
+    },
+    "micro avg": {
+      "precision": 0.950253807106599,
+      "recall": 0.22845984866975835,
+      "f1-score": 0.36835891381345925,
+      "support": 4097.0
+    },
+    "macro avg": {
+      "precision": 0.8315774757887249,
+      "recall": 0.22903131040608213,
+      "f1-score": 0.3164358691778933,
+      "support": 4097.0
+    },
+    "weighted avg": {
+      "precision": 0.8417826476919823,
+      "recall": 0.22845984866975835,
+      "f1-score": 0.32015742941874026,
+      "support": 4097.0
+    }
+  },
+  "limitations": [
+    "External file is synthetic v1, same publisher/generator family as v2; not independent real-world evidence.",
+    "First-token grouping does not guarantee merchant alias separation.",
+    "Final file is now consumed; subsequent tuning requires new final data.",
+    "Expense-only, no live LLM evaluation."
+  ]
+}

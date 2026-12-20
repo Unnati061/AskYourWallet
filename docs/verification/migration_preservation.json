@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-26T19:14:01.141268+00:00",
+  "database": "fresh_disposable_sqlite",
+  "groq_configured": true,
+  "checks": [
+    {
+      "name": "latest_migration_preserves_existing_synthetic_transaction",
+      "status": "passed"
+    },
+    {
+      "name": "migrations_base_previous_head_repeat_downgrade_reupgrade",
+      "status": "passed"
+    },
+    {
+      "name": "postgresql_full_migration_sql_generation_no_live_server",
+      "status": "passed"
+    }
+  ],
+  "live_groq": []
+}

@@ -1,0 +1,24 @@
+{
+  "python": "3.12.6",
+  "dataset_sha256": "0424aed6e76f74a5b3b1ff61ccec43bc321622e6806da353b910b3b2c8108f6e",
+  "artifacts": {
+    "bank_text_model.json": "3c5d35da8090359aa84f7007dcd3fc2869b38335c0a5aa95e9e500670127ed8b",
+    "suggestion_text_model.json": "5e1e707445104e88ee1bf0e0f65f14b754b070b8049ba75973d9ac621752d317"
+  },
+  "automatic": {
+    "rows": 1000,
+    "median_ms": 0.92345,
+    "p95_ms": 3.410684999999999,
+    "python_peak_bytes": 3511
+  },
+  "review_suggestions": {
+    "rows": 1000,
+    "median_ms": 0.09395,
+    "p95_ms": 0.2773999999999999,
+    "python_peak_bytes": 6480
+  },
+  "limitations": [
+    "Warm single-process description inference, first 1000 public source rows; not accuracy evaluation or API latency.",
+    "No DB, personal memory, LLM, network, encoder or cold-load timing; Python peak excludes native memory/model loading."
+  ]
+}

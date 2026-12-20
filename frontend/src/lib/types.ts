@@ -23,6 +23,8 @@ export interface TokenResponse {
 }
 
 export interface Transaction {
+  category_warning?: string | null;
+  preferred_category?: string | null;
   id: string;
   user_id: string;
   date: string; // YYYY-MM-DD
@@ -44,6 +46,8 @@ export interface TransactionPage {
 }
 
 export interface TransactionInput {
+  remember_category?: boolean;
+  training_consent?: boolean;
   date: string;
   description: string;
   amount: string;
@@ -55,6 +59,7 @@ export interface TransactionInput {
 }
 
 export interface TransactionFilters {
+  needs_review?: boolean;
   start_date?: string;
   end_date?: string;
   type?: TransactionType;
@@ -67,6 +72,7 @@ export interface TransactionFilters {
 export interface ImportResult {
   imported_count: number;
   message: string;
+  needs_review_count?: number;
 }
 
 export interface CategoryInfo {
@@ -156,6 +162,7 @@ export interface ToolCallRecord {
 }
 
 export interface ChatResponse {
+  verification?: 'no_lookup' | 'numbers_supported' | 'fallback' | 'tool_error';
   response: string;
   tool_calls: ToolCallRecord[];
   suggested_actions: string[];

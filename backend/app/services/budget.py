@@ -127,7 +127,7 @@ async def get_spending_by_category(
         )
         .group_by(Transaction.category)
     )
-    return {(row[0] or "Other"): Decimal(str(row[1] or 0)) for row in result.all()}
+    return {(row[0] or "Needs Review"): Decimal(str(row[1] or 0)) for row in result.all()}
 
 
 async def get_budget_status_list(

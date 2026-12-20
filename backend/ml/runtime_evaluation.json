@@ -1,0 +1,22 @@
+{
+  "csv": {
+    "rows": 4097,
+    "accuracy": 0.3724676592628753,
+    "macro_f1": 0.4656052067039962,
+    "coverage": 0.5340493043690505,
+    "other_rate": 0.4659506956309495,
+    "accepted_accuracy": 0.6974405850091407
+  },
+  "manual_no_key": {
+    "rows": 4097,
+    "accuracy": 0.3724676592628753,
+    "macro_f1": 0.4656052067039962,
+    "coverage": 0.5340493043690505,
+    "other_rate": 0.4659506956309495,
+    "accepted_accuracy": 0.6974405850091407
+  },
+  "csv_rows_per_second": 484.28049966259067,
+  "csv_total_seconds": 8.459973099999843,
+  "manual_llm_eligible_rows": 1909,
+  "live_llm_evaluated": false
+}

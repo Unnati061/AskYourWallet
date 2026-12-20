@@ -1,0 +1,1259 @@
+{
+  "split": {
+    "fit": 7962,
+    "calibration": 1861,
+    "validation": 4463,
+    "exploratory_test": 4097
+  },
+  "embedding_status": "completed",
+  "models": [
+    {
+      "name": "existing_nb",
+      "raw_validation": {
+        "rows": 4463,
+        "accuracy": 0.42482634998879676,
+        "macro_f1": 0.4145884082989696,
+        "coverage": 1.0,
+        "other_rate": 0.0,
+        "accepted_accuracy": 0.42482634998879676
+      },
+      "candidates": [
+        {
+          "threshold": 0.5,
+          "rows": 4463,
+          "accuracy": 0.3506609903652252,
+          "macro_f1": 0.45520675348676415,
+          "coverage": 0.4281873179475689,
+          "other_rate": 0.5718126820524311,
+          "accepted_accuracy": 0.8189429618001046
+        },
+        {
+          "threshold": 0.6,
+          "rows": 4463,
+          "accuracy": 0.31772350436925834,
+          "macro_f1": 0.42883402933041576,
+          "coverage": 0.367241765628501,
+          "other_rate": 0.632758234371499,
+          "accepted_accuracy": 0.8651616839536302
+        },
+        {
+          "threshold": 0.7,
+          "rows": 4463,
+          "accuracy": 0.29397266412726863,
+          "macro_f1": 0.40363013025547473,
+          "coverage": 0.33654492493838223,
+          "other_rate": 0.6634550750616177,
+          "accepted_accuracy": 0.8735019973368842
+        },
+        {
+          "threshold": 0.8,
+          "rows": 4463,
+          "accuracy": 0.26193143625364107,
+          "macro_f1": 0.36524095043251004,
+          "coverage": 0.2973336320860408,
+          "other_rate": 0.7026663679139592,
+          "accepted_accuracy": 0.8809344385832706
+        },
+        {
+          "threshold": 0.9,
+          "rows": 4463,
+          "accuracy": 0.21644633654492493,
+          "macro_f1": 0.3097525764292706,
+          "coverage": 0.23101053103293748,
+          "other_rate": 0.7689894689670626,
+          "accepted_accuracy": 0.9369544131910766
+        },
+        {
+          "threshold": 0.95,
+          "rows": 4463,
+          "accuracy": 0.1942639480170289,
+          "macro_f1": 0.2779541061974595,
+          "coverage": 0.2072596907909478,
+          "other_rate": 0.7927403092090523,
+          "accepted_accuracy": 0.9372972972972973
+        },
+        {
+          "threshold": 0.98,
+          "rows": 4463,
+          "accuracy": 0.18149226977369481,
+          "macro_f1": 0.26031050925168037,
+          "coverage": 0.19291956083352005,
+          "other_rate": 0.80708043916648,
+          "accepted_accuracy": 0.9407665505226481
+        },
+        {
+          "threshold": 0.99,
+          "rows": 4463,
+          "accuracy": 0.17320188214205692,
+          "macro_f1": 0.2530408392144182,
+          "coverage": 0.17409814026439616,
+          "other_rate": 0.8259018597356038,
+          "accepted_accuracy": 0.9948519948519948
+        }
+      ],
+      "selected": {
+        "threshold": 0.99,
+        "rows": 4463,
+        "accuracy": 0.17320188214205692,
+        "macro_f1": 0.2530408392144182,
+        "coverage": 0.17409814026439616,
+        "other_rate": 0.8259018597356038,
+        "accepted_accuracy": 0.9948519948519948
+      },
+      "exploratory_test": {
+        "rows": 4097,
+        "accuracy": 0.22845984866975835,
+        "macro_f1": 0.3164358691778933,
+        "coverage": 0.24041981938003418,
+        "other_rate": 0.7595801806199658,
+        "accepted_accuracy": 0.950253807106599
+      },
+      "test_incorrect": 49,
+      "per_category": {
+        "Dining": {
+          "precision": 1.0,
+          "recall": 0.16379310344827586,
+          "f1-score": 0.2814814814814815,
+          "support": 464.0
+        },
+        "Education": {
+          "precision": 1.0,
+          "recall": 0.21951219512195122,
+          "f1-score": 0.36,
+          "support": 205.0
+        },
+        "Entertainment": {
+          "precision": 1.0,
+          "recall": 0.02608695652173913,
+          "f1-score": 0.05084745762711865,
+          "support": 230.0
+        },
+        "Groceries": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 277.0
+        },
+        "Healthcare": {
+          "precision": 0.9675925925925926,
+          "recall": 0.34262295081967215,
+          "f1-score": 0.5060532687651331,
+          "support": 610.0
+        },
+        "Housing": {
+          "precision": 0.9871794871794872,
+          "recall": 0.5923076923076923,
+          "f1-score": 0.7403846153846154,
+          "support": 130.0
+        },
+        "Insurance": {
+          "precision": 1.0,
+          "recall": 0.498220640569395,
+          "f1-score": 0.665083135391924,
+          "support": 281.0
+        },
+        "Personal Care": {
+          "precision": 0.8888888888888888,
+          "recall": 0.06504065040650407,
+          "f1-score": 0.12121212121212122,
+          "support": 123.0
+        },
+        "Shopping": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 276.0
+        },
+        "Subscriptions": {
+          "precision": 1.0,
+          "recall": 0.02510460251046025,
+          "f1-score": 0.04897959183673469,
+          "support": 478.0
+        },
+        "Transfer": {
+          "precision": 0.8490566037735849,
+          "recall": 0.5921052631578947,
+          "f1-score": 0.6976744186046512,
+          "support": 304.0
+        },
+        "Transport": {
+          "precision": 1.0,
+          "recall": 0.08366533864541832,
+          "f1-score": 0.15441176470588236,
+          "support": 251.0
+        },
+        "Travel": {
+          "precision": 1.0,
+          "recall": 0.06417112299465241,
+          "f1-score": 0.12060301507537688,
+          "support": 187.0
+        },
+        "Utilities": {
+          "precision": 0.9493670886075949,
+          "recall": 0.5338078291814946,
+          "f1-score": 0.683371298405467,
+          "support": 281.0
+        },
+        "micro avg": {
+          "precision": 0.950253807106599,
+          "recall": 0.22845984866975835,
+          "f1-score": 0.36835891381345925,
+          "support": 4097.0
+        },
+        "macro avg": {
+          "precision": 0.8315774757887249,
+          "recall": 0.22903131040608213,
+          "f1-score": 0.3164358691778933,
+          "support": 4097.0
+        },
+        "weighted avg": {
+          "precision": 0.8417826476919823,
+          "recall": 0.22845984866975835,
+          "f1-score": 0.32015742941874026,
+          "support": 4097.0
+        }
+      }
+    },
+    {
+      "name": "svm_word",
+      "raw_validation": {
+        "rows": 4463,
+        "accuracy": 0.4048846067667488,
+        "macro_f1": 0.403480884722775,
+        "coverage": 1.0,
+        "other_rate": 0.0,
+        "accepted_accuracy": 0.4048846067667488
+      },
+      "candidates": [
+        {
+          "threshold": 0.5,
+          "rows": 4463,
+          "accuracy": 0.319291956083352,
+          "macro_f1": 0.4171158900003797,
+          "coverage": 0.3710508626484427,
+          "other_rate": 0.6289491373515572,
+          "accepted_accuracy": 0.8605072463768116
+        },
+        {
+          "threshold": 0.6,
+          "rows": 4463,
+          "accuracy": 0.26484427515124354,
+          "macro_f1": 0.362631417204125,
+          "coverage": 0.29912614833071927,
+          "other_rate": 0.7008738516692807,
+          "accepted_accuracy": 0.8853932584269663
+        },
+        {
+          "threshold": 0.7,
+          "rows": 4463,
+          "accuracy": 0.13242213757562177,
+          "macro_f1": 0.23573289807465717,
+          "coverage": 0.15348420345059377,
+          "other_rate": 0.8465157965494062,
+          "accepted_accuracy": 0.8627737226277372
+        },
+        {
+          "threshold": 0.8,
+          "rows": 4463,
+          "accuracy": 0.0770781985211741,
+          "macro_f1": 0.1568158515216089,
+          "coverage": 0.07775039211292853,
+          "other_rate": 0.9222496078870714,
+          "accepted_accuracy": 0.9913544668587896
+        },
+        {
+          "threshold": 0.9,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.95,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.98,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.99,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        }
+      ],
+      "selected": {
+        "threshold": 0.8,
+        "rows": 4463,
+        "accuracy": 0.0770781985211741,
+        "macro_f1": 0.1568158515216089,
+        "coverage": 0.07775039211292853,
+        "other_rate": 0.9222496078870714,
+        "accepted_accuracy": 0.9913544668587896
+      },
+      "exploratory_test": {
+        "rows": 4097,
+        "accuracy": 0.15914083475713936,
+        "macro_f1": 0.2525027545321322,
+        "coverage": 0.16377837442030754,
+        "other_rate": 0.8362216255796925,
+        "accepted_accuracy": 0.9716840536512668
+      },
+      "test_incorrect": 19,
+      "per_category": {
+        "Dining": {
+          "precision": 1.0,
+          "recall": 0.16379310344827586,
+          "f1-score": 0.2814814814814815,
+          "support": 464.0
+        },
+        "Education": {
+          "precision": 1.0,
+          "recall": 0.1951219512195122,
+          "f1-score": 0.32653061224489793,
+          "support": 205.0
+        },
+        "Entertainment": {
+          "precision": 1.0,
+          "recall": 0.02608695652173913,
+          "f1-score": 0.05084745762711865,
+          "support": 230.0
+        },
+        "Groceries": {
+          "precision": 1.0,
+          "recall": 0.04693140794223827,
+          "f1-score": 0.0896551724137931,
+          "support": 277.0
+        },
+        "Healthcare": {
+          "precision": 0.9593023255813954,
+          "recall": 0.27049180327868855,
+          "f1-score": 0.4219948849104859,
+          "support": 610.0
+        },
+        "Housing": {
+          "precision": 0.9859154929577465,
+          "recall": 0.5384615384615384,
+          "f1-score": 0.6965174129353234,
+          "support": 130.0
+        },
+        "Insurance": {
+          "precision": 1.0,
+          "recall": 0.4377224199288256,
+          "f1-score": 0.6089108910891089,
+          "support": 281.0
+        },
+        "Personal Care": {
+          "precision": 0.9285714285714286,
+          "recall": 0.10569105691056911,
+          "f1-score": 0.1897810218978102,
+          "support": 123.0
+        },
+        "Shopping": {
+          "precision": 1.0,
+          "recall": 0.0036231884057971015,
+          "f1-score": 0.007220216606498195,
+          "support": 276.0
+        },
+        "Subscriptions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 478.0
+        },
+        "Transfer": {
+          "precision": 0.6,
+          "recall": 0.009868421052631578,
+          "f1-score": 0.019417475728155338,
+          "support": 304.0
+        },
+        "Transport": {
+          "precision": 1.0,
+          "recall": 0.08764940239043825,
+          "f1-score": 0.16117216117216118,
+          "support": 251.0
+        },
+        "Travel": {
+          "precision": 1.0,
+          "recall": 0.08021390374331551,
+          "f1-score": 0.1485148514851485,
+          "support": 187.0
+        },
+        "Utilities": {
+          "precision": 0.9292035398230089,
+          "recall": 0.3736654804270463,
+          "f1-score": 0.5329949238578681,
+          "support": 281.0
+        },
+        "micro avg": {
+          "precision": 0.9716840536512668,
+          "recall": 0.15914083475713936,
+          "f1-score": 0.27348993288590606,
+          "support": 4097.0
+        },
+        "macro avg": {
+          "precision": 0.8859280562095414,
+          "recall": 0.1670943309807583,
+          "f1-score": 0.2525027545321322,
+          "support": 4097.0
+        },
+        "weighted avg": {
+          "precision": 0.8401425221122063,
+          "recall": 0.15914083475713936,
+          "f1-score": 0.24466207131747056,
+          "support": 4097.0
+        }
+      }
+    },
+    {
+      "name": "svm_word_char",
+      "raw_validation": {
+        "rows": 4463,
+        "accuracy": 0.42191351109119424,
+        "macro_f1": 0.4115288319627883,
+        "coverage": 1.0,
+        "other_rate": 0.0,
+        "accepted_accuracy": 0.42191351109119424
+      },
+      "candidates": [
+        {
+          "threshold": 0.5,
+          "rows": 4463,
+          "accuracy": 0.3322876988572709,
+          "macro_f1": 0.4246414761258141,
+          "coverage": 0.38673537978937933,
+          "other_rate": 0.6132646202106207,
+          "accepted_accuracy": 0.8592120509849362
+        },
+        {
+          "threshold": 0.6,
+          "rows": 4463,
+          "accuracy": 0.2634998879677347,
+          "macro_f1": 0.36744368526964927,
+          "coverage": 0.297109567555456,
+          "other_rate": 0.7028904324445441,
+          "accepted_accuracy": 0.8868778280542986
+        },
+        {
+          "threshold": 0.7,
+          "rows": 4463,
+          "accuracy": 0.11942639480170289,
+          "macro_f1": 0.22200515273013344,
+          "coverage": 0.13152587945328253,
+          "other_rate": 0.8684741205467175,
+          "accepted_accuracy": 0.9080068143100511
+        },
+        {
+          "threshold": 0.8,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.9,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.95,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.98,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.99,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        }
+      ],
+      "selected": {
+        "threshold": 0.8,
+        "rows": 4463,
+        "accuracy": 0.07595787586825005,
+        "macro_f1": 0.15515690333693968,
+        "coverage": 0.07663006946000449,
+        "other_rate": 0.9233699305399955,
+        "accepted_accuracy": 0.9912280701754386
+      },
+      "exploratory_test": {
+        "rows": 4097,
+        "accuracy": 0.1484012692213815,
+        "macro_f1": 0.22777993145901362,
+        "coverage": 0.1525506468147425,
+        "other_rate": 0.8474493531852575,
+        "accepted_accuracy": 0.9728
+      },
+      "test_incorrect": 17,
+      "per_category": {
+        "Dining": {
+          "precision": 1.0,
+          "recall": 0.15517241379310345,
+          "f1-score": 0.26865671641791045,
+          "support": 464.0
+        },
+        "Education": {
+          "precision": 1.0,
+          "recall": 0.1951219512195122,
+          "f1-score": 0.32653061224489793,
+          "support": 205.0
+        },
+        "Entertainment": {
+          "precision": 1.0,
+          "recall": 0.004347826086956522,
+          "f1-score": 0.008658008658008658,
+          "support": 230.0
+        },
+        "Groceries": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 277.0
+        },
+        "Healthcare": {
+          "precision": 0.9583333333333334,
+          "recall": 0.2639344262295082,
+          "f1-score": 0.4138817480719794,
+          "support": 610.0
+        },
+        "Housing": {
+          "precision": 0.9859154929577465,
+          "recall": 0.5384615384615384,
+          "f1-score": 0.6965174129353234,
+          "support": 130.0
+        },
+        "Insurance": {
+          "precision": 1.0,
+          "recall": 0.4377224199288256,
+          "f1-score": 0.6089108910891089,
+          "support": 281.0
+        },
+        "Personal Care": {
+          "precision": 0.8333333333333334,
+          "recall": 0.04065040650406504,
+          "f1-score": 0.07751937984496124,
+          "support": 123.0
+        },
+        "Shopping": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 276.0
+        },
+        "Subscriptions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 478.0
+        },
+        "Transfer": {
+          "precision": 1.0,
+          "recall": 0.009868421052631578,
+          "f1-score": 0.019543973941368076,
+          "support": 304.0
+        },
+        "Transport": {
+          "precision": 1.0,
+          "recall": 0.0796812749003984,
+          "f1-score": 0.14760147601476015,
+          "support": 251.0
+        },
+        "Travel": {
+          "precision": 1.0,
+          "recall": 0.0481283422459893,
+          "f1-score": 0.09183673469387756,
+          "support": 187.0
+        },
+        "Utilities": {
+          "precision": 0.9285714285714286,
+          "recall": 0.3701067615658363,
+          "f1-score": 0.5292620865139949,
+          "support": 281.0
+        },
+        "micro avg": {
+          "precision": 0.9728,
+          "recall": 0.1484012692213815,
+          "f1-score": 0.2575180008470987,
+          "support": 4097.0
+        },
+        "macro avg": {
+          "precision": 0.764725256299703,
+          "recall": 0.15308541299916895,
+          "f1-score": 0.22777993145901362,
+          "support": 4097.0
+        },
+        "weighted avg": {
+          "precision": 0.7317991015002226,
+          "recall": 0.1484012692213815,
+          "f1-score": 0.22604985655308618,
+          "support": 4097.0
+        }
+      }
+    },
+    {
+      "name": "nb_svm_agreement",
+      "raw_validation": {
+        "rows": 4463,
+        "accuracy": 0.3878557024423034,
+        "macro_f1": 0.3995607725115114,
+        "coverage": 1.0,
+        "other_rate": 0.0,
+        "accepted_accuracy": 0.3878557024423034
+      },
+      "candidates": [
+        {
+          "threshold": 0.5,
+          "rows": 4463,
+          "accuracy": 0.32847860183732913,
+          "macro_f1": 0.43237369409028686,
+          "coverage": 0.37553215326013895,
+          "other_rate": 0.6244678467398611,
+          "accepted_accuracy": 0.8747016706443914
+        },
+        {
+          "threshold": 0.6,
+          "rows": 4463,
+          "accuracy": 0.28411382478153707,
+          "macro_f1": 0.38309199604477023,
+          "coverage": 0.32310105310329373,
+          "other_rate": 0.6768989468967063,
+          "accepted_accuracy": 0.8793342579750347
+        },
+        {
+          "threshold": 0.7,
+          "rows": 4463,
+          "accuracy": 0.23437149899170961,
+          "macro_f1": 0.32732574762191174,
+          "coverage": 0.26462021062065877,
+          "other_rate": 0.7353797893793412,
+          "accepted_accuracy": 0.8856900931414056
+        },
+        {
+          "threshold": 0.8,
+          "rows": 4463,
+          "accuracy": 0.16827246246919111,
+          "macro_f1": 0.25503369765960887,
+          "coverage": 0.18059601165135558,
+          "other_rate": 0.8194039883486444,
+          "accepted_accuracy": 0.9317617866004962
+        },
+        {
+          "threshold": 0.9,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.95,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.98,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.99,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        }
+      ],
+      "selected": {
+        "threshold": 0.9,
+        "rows": 4463,
+        "accuracy": 0.07595787586825005,
+        "macro_f1": 0.15515690333693968,
+        "coverage": 0.07663006946000449,
+        "other_rate": 0.9233699305399955,
+        "accepted_accuracy": 0.9912280701754386
+      },
+      "exploratory_test": {
+        "rows": 4097,
+        "accuracy": 0.14742494508176715,
+        "macro_f1": 0.2246835618344965,
+        "coverage": 0.15157432267512813,
+        "other_rate": 0.8484256773248718,
+        "accepted_accuracy": 0.9726247987117552
+      },
+      "test_incorrect": 17,
+      "per_category": {
+        "Dining": {
+          "precision": 1.0,
+          "recall": 0.15517241379310345,
+          "f1-score": 0.26865671641791045,
+          "support": 464.0
+        },
+        "Education": {
+          "precision": 1.0,
+          "recall": 0.1951219512195122,
+          "f1-score": 0.32653061224489793,
+          "support": 205.0
+        },
+        "Entertainment": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 230.0
+        },
+        "Groceries": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 277.0
+        },
+        "Healthcare": {
+          "precision": 0.9583333333333334,
+          "recall": 0.2639344262295082,
+          "f1-score": 0.4138817480719794,
+          "support": 610.0
+        },
+        "Housing": {
+          "precision": 0.9859154929577465,
+          "recall": 0.5384615384615384,
+          "f1-score": 0.6965174129353234,
+          "support": 130.0
+        },
+        "Insurance": {
+          "precision": 1.0,
+          "recall": 0.4377224199288256,
+          "f1-score": 0.6089108910891089,
+          "support": 281.0
+        },
+        "Personal Care": {
+          "precision": 0.8,
+          "recall": 0.032520325203252036,
+          "f1-score": 0.0625,
+          "support": 123.0
+        },
+        "Shopping": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 276.0
+        },
+        "Subscriptions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 478.0
+        },
+        "Transfer": {
+          "precision": 1.0,
+          "recall": 0.009868421052631578,
+          "f1-score": 0.019543973941368076,
+          "support": 304.0
+        },
+        "Transport": {
+          "precision": 1.0,
+          "recall": 0.0796812749003984,
+          "f1-score": 0.14760147601476015,
+          "support": 251.0
+        },
+        "Travel": {
+          "precision": 1.0,
+          "recall": 0.0374331550802139,
+          "f1-score": 0.07216494845360824,
+          "support": 187.0
+        },
+        "Utilities": {
+          "precision": 0.9285714285714286,
+          "recall": 0.3701067615658363,
+          "f1-score": 0.5292620865139949,
+          "support": 281.0
+        },
+        "micro avg": {
+          "precision": 0.9726247987117552,
+          "recall": 0.14742494508176715,
+          "f1-score": 0.2560406952098347,
+          "support": 4097.0
+        },
+        "macro avg": {
+          "precision": 0.6909157324901792,
+          "recall": 0.15143019195963,
+          "f1-score": 0.2246835618344965,
+          "support": 4097.0
+        },
+        "weighted avg": {
+          "precision": 0.6746597312292926,
+          "recall": 0.14742494508176715,
+          "f1-score": 0.22421501404900943,
+          "support": 4097.0
+        }
+      }
+    },
+    {
+      "name": "minilm_logistic",
+      "raw_validation": {
+        "rows": 4463,
+        "accuracy": 0.4259466726417208,
+        "macro_f1": 0.43208322155206497,
+        "coverage": 1.0,
+        "other_rate": 0.0,
+        "accepted_accuracy": 0.4259466726417208
+      },
+      "candidates": [
+        {
+          "threshold": 0.5,
+          "rows": 4463,
+          "accuracy": 0.25565762939726644,
+          "macro_f1": 0.36858055347758617,
+          "coverage": 0.2997983419224737,
+          "other_rate": 0.7002016580775263,
+          "accepted_accuracy": 0.8527653213751868
+        },
+        {
+          "threshold": 0.6,
+          "rows": 4463,
+          "accuracy": 0.16289491373515572,
+          "macro_f1": 0.2733465764598119,
+          "coverage": 0.1696168496527,
+          "other_rate": 0.8303831503473,
+          "accepted_accuracy": 0.9603698811096433
+        },
+        {
+          "threshold": 0.7,
+          "rows": 4463,
+          "accuracy": 0.08828142505041452,
+          "macro_f1": 0.17711879862545535,
+          "coverage": 0.08940174770333856,
+          "other_rate": 0.9105982522966615,
+          "accepted_accuracy": 0.9874686716791979
+        },
+        {
+          "threshold": 0.8,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.9,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.95,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.98,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.99,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        }
+      ],
+      "selected": {
+        "threshold": 0.6,
+        "rows": 4463,
+        "accuracy": 0.16289491373515572,
+        "macro_f1": 0.2733465764598119,
+        "coverage": 0.1696168496527,
+        "other_rate": 0.8303831503473,
+        "accepted_accuracy": 0.9603698811096433
+      },
+      "exploratory_test": {
+        "rows": 4097,
+        "accuracy": 0.30339272638515985,
+        "macro_f1": 0.38985001688969606,
+        "coverage": 0.3165731022699536,
+        "other_rate": 0.6834268977300464,
+        "accepted_accuracy": 0.9583654587509638
+      },
+      "test_incorrect": 54,
+      "per_category": {
+        "Dining": {
+          "precision": 0.9668874172185431,
+          "recall": 0.3146551724137931,
+          "f1-score": 0.47479674796747967,
+          "support": 464.0
+        },
+        "Education": {
+          "precision": 1.0,
+          "recall": 0.2048780487804878,
+          "f1-score": 0.340080971659919,
+          "support": 205.0
+        },
+        "Entertainment": {
+          "precision": 1.0,
+          "recall": 0.15217391304347827,
+          "f1-score": 0.2641509433962264,
+          "support": 230.0
+        },
+        "Groceries": {
+          "precision": 0.967741935483871,
+          "recall": 0.10830324909747292,
+          "f1-score": 0.19480519480519481,
+          "support": 277.0
+        },
+        "Healthcare": {
+          "precision": 0.9811320754716981,
+          "recall": 0.5967213114754099,
+          "f1-score": 0.7420998980632009,
+          "support": 610.0
+        },
+        "Housing": {
+          "precision": 0.9726027397260274,
+          "recall": 0.5461538461538461,
+          "f1-score": 0.6995073891625616,
+          "support": 130.0
+        },
+        "Insurance": {
+          "precision": 0.90625,
+          "recall": 0.5160142348754448,
+          "f1-score": 0.6575963718820862,
+          "support": 281.0
+        },
+        "Personal Care": {
+          "precision": 0.9166666666666666,
+          "recall": 0.08943089430894309,
+          "f1-score": 0.16296296296296298,
+          "support": 123.0
+        },
+        "Shopping": {
+          "precision": 1.0,
+          "recall": 0.007246376811594203,
+          "f1-score": 0.014388489208633094,
+          "support": 276.0
+        },
+        "Subscriptions": {
+          "precision": 0.9310344827586207,
+          "recall": 0.11297071129707113,
+          "f1-score": 0.20149253731343283,
+          "support": 478.0
+        },
+        "Transfer": {
+          "precision": 0.9869281045751634,
+          "recall": 0.4967105263157895,
+          "f1-score": 0.6608315098468271,
+          "support": 304.0
+        },
+        "Transport": {
+          "precision": 0.9428571428571428,
+          "recall": 0.13147410358565736,
+          "f1-score": 0.23076923076923078,
+          "support": 251.0
+        },
+        "Travel": {
+          "precision": 0.6956521739130435,
+          "recall": 0.0855614973262032,
+          "f1-score": 0.1523809523809524,
+          "support": 187.0
+        },
+        "Utilities": {
+          "precision": 0.9470198675496688,
+          "recall": 0.5088967971530249,
+          "f1-score": 0.6620370370370371,
+          "support": 281.0
+        },
+        "micro avg": {
+          "precision": 0.9583654587509638,
+          "recall": 0.30339272638515985,
+          "f1-score": 0.46088246199480903,
+          "support": 4097.0
+        },
+        "macro avg": {
+          "precision": 0.9439123290157462,
+          "recall": 0.27651362018844405,
+          "f1-score": 0.38985001688969606,
+          "support": 4097.0
+        },
+        "weighted avg": {
+          "precision": 0.9514163433317951,
+          "recall": 0.30339272638515985,
+          "f1-score": 0.42148209099802847,
+          "support": 4097.0
+        }
+      }
+    },
+    {
+      "name": "svm_minilm_agreement",
+      "raw_validation": {
+        "rows": 4463,
+        "accuracy": 0.36051982971095675,
+        "macro_f1": 0.36192653381650414,
+        "coverage": 1.0,
+        "other_rate": 0.0,
+        "accepted_accuracy": 0.36051982971095675
+      },
+      "candidates": [
+        {
+          "threshold": 0.5,
+          "rows": 4463,
+          "accuracy": 0.25924266188662337,
+          "macro_f1": 0.37535227526595977,
+          "coverage": 0.27447904996639033,
+          "other_rate": 0.7255209500336097,
+          "accepted_accuracy": 0.9444897959183673
+        },
+        {
+          "threshold": 0.6,
+          "rows": 4463,
+          "accuracy": 0.18014788259018596,
+          "macro_f1": 0.289883263935063,
+          "coverage": 0.18552543132422136,
+          "other_rate": 0.8144745686757786,
+          "accepted_accuracy": 0.9710144927536232
+        },
+        {
+          "threshold": 0.7,
+          "rows": 4463,
+          "accuracy": 0.08828142505041452,
+          "macro_f1": 0.1775867177064864,
+          "coverage": 0.08940174770333856,
+          "other_rate": 0.9105982522966615,
+          "accepted_accuracy": 0.9874686716791979
+        },
+        {
+          "threshold": 0.8,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.9,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.95,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.98,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        },
+        {
+          "threshold": 0.99,
+          "rows": 4463,
+          "accuracy": 0.07595787586825005,
+          "macro_f1": 0.15515690333693968,
+          "coverage": 0.07663006946000449,
+          "other_rate": 0.9233699305399955,
+          "accepted_accuracy": 0.9912280701754386
+        }
+      ],
+      "selected": {
+        "threshold": 0.6,
+        "rows": 4463,
+        "accuracy": 0.18014788259018596,
+        "macro_f1": 0.289883263935063,
+        "coverage": 0.18552543132422136,
+        "other_rate": 0.8144745686757786,
+        "accepted_accuracy": 0.9710144927536232
+      },
+      "exploratory_test": {
+        "rows": 4097,
+        "accuracy": 0.3309738833292653,
+        "macro_f1": 0.4053307754982471,
+        "coverage": 0.3360995850622407,
+        "other_rate": 0.6639004149377593,
+        "accepted_accuracy": 0.9847494553376906
+      },
+      "test_incorrect": 21,
+      "per_category": {
+        "Dining": {
+          "precision": 1.0,
+          "recall": 0.3577586206896552,
+          "f1-score": 0.526984126984127,
+          "support": 464.0
+        },
+        "Education": {
+          "precision": 1.0,
+          "recall": 0.1951219512195122,
+          "f1-score": 0.32653061224489793,
+          "support": 205.0
+        },
+        "Entertainment": {
+          "precision": 1.0,
+          "recall": 0.0391304347826087,
+          "f1-score": 0.07531380753138076,
+          "support": 230.0
+        },
+        "Groceries": {
+          "precision": 1.0,
+          "recall": 0.1371841155234657,
+          "f1-score": 0.24126984126984127,
+          "support": 277.0
+        },
+        "Healthcare": {
+          "precision": 0.9845474613686535,
+          "recall": 0.7311475409836066,
+          "f1-score": 0.839134524929445,
+          "support": 610.0
+        },
+        "Housing": {
+          "precision": 0.9859154929577465,
+          "recall": 0.5384615384615384,
+          "f1-score": 0.6965174129353234,
+          "support": 130.0
+        },
+        "Insurance": {
+          "precision": 0.986013986013986,
+          "recall": 0.501779359430605,
+          "f1-score": 0.6650943396226415,
+          "support": 281.0
+        },
+        "Personal Care": {
+          "precision": 0.9523809523809523,
+          "recall": 0.16260162601626016,
+          "f1-score": 0.2777777777777778,
+          "support": 123.0
+        },
+        "Shopping": {
+          "precision": 1.0,
+          "recall": 0.0036231884057971015,
+          "f1-score": 0.007220216606498195,
+          "support": 276.0
+        },
+        "Subscriptions": {
+          "precision": 1.0,
+          "recall": 0.16527196652719664,
+          "f1-score": 0.2836624775583483,
+          "support": 478.0
+        },
+        "Transfer": {
+          "precision": 0.9883040935672515,
+          "recall": 0.555921052631579,
+          "f1-score": 0.7115789473684211,
+          "support": 304.0
+        },
+        "Transport": {
+          "precision": 1.0,
+          "recall": 0.13545816733067728,
+          "f1-score": 0.23859649122807017,
+          "support": 251.0
+        },
+        "Travel": {
+          "precision": 1.0,
+          "recall": 0.10160427807486631,
+          "f1-score": 0.18446601941747573,
+          "support": 187.0
+        },
+        "Utilities": {
+          "precision": 0.9393939393939394,
+          "recall": 0.4412811387900356,
+          "f1-score": 0.6004842615012107,
+          "support": 281.0
+        },
+        "micro avg": {
+          "precision": 0.9847494553376906,
+          "recall": 0.3309738833292653,
+          "f1-score": 0.49543295579101204,
+          "support": 4097.0
+        },
+        "macro avg": {
+          "precision": 0.9883254232630377,
+          "recall": 0.2904532127762431,
+          "f1-score": 0.4053307754982471,
+          "support": 4097.0
+        },
+        "weighted avg": {
+          "precision": 0.9898388806800865,
+          "recall": 0.3309738833292653,
+          "f1-score": 0.44816041460859724,
+          "support": 4097.0
+        }
+      }
+    }
+  ],
+  "winner": "svm_minilm_agreement",
+  "limitations": [
+    "Reused synthetic US development data; no independent final or Indian real-world claim.",
+    "Merchant grouping uses first-token proxy and may not separate aliases.",
+    "Public model pretraining contamination is unknown."
+  ]
+}

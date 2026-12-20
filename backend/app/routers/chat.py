@@ -25,7 +25,7 @@ async def chat_status(current_user: User = Depends(get_current_user)):
     return ChatStatus(
         enabled=True,
         model=settings.GROQ_MODEL,
-        detail="Connected. Answers are grounded in your transaction data via tool calls.",
+        detail="API key configured. Ledger lookups and numerical support checks are enabled.",
     )
 
 
@@ -49,8 +49,8 @@ async def send_message(
             payload.history,
             today=date.today().isoformat(),
         )
-    except Exception as exc:  # noqa: BLE001 -- surface provider outages as 503, not 500
+    except Exception:  # noqa: BLE001 -- surface provider outages as 503, not 500
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=f"The AI assistant is temporarily unavailable: {exc}",
+            detail="The AI assistant is temporarily unavailable. Please try again shortly.",
         )

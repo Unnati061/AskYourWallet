@@ -16,6 +16,7 @@ from app.schemas.dashboard import (
 )
 from app.schemas.transaction import TransactionResponse
 from app.services.budget import get_budget_status_list, month_bounds
+from app.services.monthly_aggregate import monthly_buckets
 
 RECENT_TRANSACTION_LIMIT = 8
 TREND_MONTHS = 6
@@ -101,10 +102,15 @@ async def get_dashboard_data(
 
     category_breakdown = [
         CategoryBreakdownItem(
-            category=(row[0] or "Other"),
+            category=(row[0] or "Needs Review"),
             amount=Decimal(str(row[1] or 0)),
             percentage=round(
-                float(Decimal(str(row[1] or 0)) / total_spent * 100) if total_spent > 0 else 0.0, 2
+                (
+                    float(Decimal(str(row[1] or 0)) / total_spent * 100)
+                    if total_spent > 0
+                    else 0.0
+                ),
+                2,
             ),
             icon=CATEGORY_ICONS.get(row[0] or "Other", "circle-dot"),
         )
@@ -114,34 +120,19 @@ async def get_dashboard_data(
     # --- 4. Monthly trend -----------------------------------------------------
     # One grouped query over the whole window rather than six per-month queries.
     # strftime/date_trunc differ across dialects, so the month key is derived in
-    # Python from the raw rows -- the window is small (a few hundred rows).
+    # SQL rather than loading individual transaction amounts into Python.
     trend_start_year, trend_start_month = _shift_month(year, month, -(TREND_MONTHS - 1))
     trend_start = date(trend_start_year, trend_start_month, 1)
 
-    trend_rows = await db.execute(
-        select(Transaction.date, Transaction.type, Transaction.amount).where(
-            and_(
-                Transaction.user_id == user_id,
-                Transaction.date >= trend_start,
-                Transaction.date < end_date,
-            )
-        )
-    )
-
-    buckets: dict[str, dict[str, Decimal]] = {}
-    for tx_date, tx_type, amount in trend_rows.all():
-        key = f"{tx_date.year}-{tx_date.month:02d}"
-        bucket = buckets.setdefault(key, {"income": Decimal("0.00"), "expenses": Decimal("0.00")})
-        if tx_type == "income":
-            bucket["income"] += Decimal(str(amount))
-        else:
-            bucket["expenses"] += Decimal(str(amount))
+    buckets = await monthly_buckets(db, user_id, trend_start, end_date)
 
     monthly_trend: list[MonthlyTrendItem] = []
     for offset in range(-(TREND_MONTHS - 1), 1):
         y, m = _shift_month(year, month, offset)
         key = f"{y}-{m:02d}"
-        bucket = buckets.get(key, {"income": Decimal("0.00"), "expenses": Decimal("0.00")})
+        bucket = buckets.get(
+            key, {"income": Decimal("0.00"), "expenses": Decimal("0.00")}
+        )
         monthly_trend.append(
             MonthlyTrendItem(
                 month=key,
@@ -168,6 +159,7 @@ async def get_dashboard_data(
         monthly_trend=monthly_trend,
         budget_status=budget_statuses,
         recent_transactions=[
-            TransactionResponse.model_validate(tx) for tx in recent_result.scalars().all()
+            TransactionResponse.model_validate(tx)
+            for tx in recent_result.scalars().all()
         ],
     )

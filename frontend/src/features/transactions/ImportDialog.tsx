@@ -65,7 +65,7 @@ export function ImportDialog({
       open={open}
       onClose={onClose}
       title="Import a CSV statement"
-      description="Every imported row is categorised on arrival."
+      description="Clear categories are assigned automatically. Uncertain rows are marked Needs review."
       footer={
         <>
           <Button variant="ghost" size="sm" onClick={onClose} disabled={busy}>

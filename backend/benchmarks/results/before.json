@@ -1,0 +1,115 @@
+{
+  "label": "before",
+  "python": "3.12.6",
+  "fixture": {
+    "csv_rows": 5000,
+    "distinct_csv_descriptions": 5,
+    "transactions": 20000,
+    "preferences": 5000
+  },
+  "csv": {
+    "median_ms": 6293.067499999779,
+    "runs_ms": [
+      6293.067499999779,
+      6379.244999999173,
+      6276.84710000085
+    ],
+    "python_peak_bytes": 2822669
+  },
+  "dashboard": {
+    "median_ms": 311.86199999956443,
+    "runs_ms": [
+      311.86199999956443,
+      324.7371999996176,
+      260.4187999995702
+    ],
+    "python_peak_bytes": 9276348
+  },
+  "manual_memory_lookup": {
+    "median_ms": 18.49419999962265,
+    "runs_ms": [
+      20.15690000007453,
+      18.49419999962265,
+      18.265700000483776
+    ],
+    "python_peak_bytes": 1694384
+  },
+  "csv_profile": [
+    {
+      "function": "csv",
+      "calls": 1,
+      "self_seconds": 0.000193,
+      "cumulative_seconds": 13.206331400000002
+    },
+    {
+      "function": "parse_csv_statement",
+      "calls": 1,
+      "self_seconds": 0.2457542,
+      "cumulative_seconds": 13.2061384
+    },
+    {
+      "function": "to_datetime",
+      "calls": 5000,
+      "self_seconds": 0.16222440000000002,
+      "cumulative_seconds": 8.226536300000001
+    },
+    {
+      "function": "_convert_listlike_datetimes",
+      "calls": 5000,
+      "self_seconds": 0.12300820000000001,
+      "cumulative_seconds": 7.6900655
+    },
+    {
+      "function": "_guess_datetime_format_for_array",
+      "calls": 5000,
+      "self_seconds": 2.1813883,
+      "cumulative_seconds": 5.1764713
+    },
+    {
+      "function": "_array_strptime_with_fallback",
+      "calls": 5000,
+      "self_seconds": 0.1695924,
+      "cumulative_seconds": 2.1841767
+    },
+    {
+      "function": "search",
+      "calls": 469000,
+      "self_seconds": 0.6097167,
+      "cumulative_seconds": 1.9369102
+    },
+    {
+      "function": "sanitize_array",
+      "calls": 10009,
+      "self_seconds": 0.14869400000000002,
+      "cumulative_seconds": 1.8577458000000002
+    },
+    {
+      "function": "__new__",
+      "calls": 5004,
+      "self_seconds": 0.11156880000000001,
+      "cumulative_seconds": 1.8498771
+    },
+    {
+      "function": "categorize_safely",
+      "calls": 4000,
+      "self_seconds": 0.19012600000000002,
+      "cumulative_seconds": 1.4478486000000002
+    },
+    {
+      "function": "iterrows",
+      "calls": 5001,
+      "self_seconds": 0.058118100000000006,
+      "cumulative_seconds": 1.433788
+    },
+    {
+      "function": "__init__",
+      "calls": 5003,
+      "self_seconds": 0.15126350000000002,
+      "cumulative_seconds": 1.2893324000000002
+    }
+  ],
+  "limitations": [
+    "Synthetic warm-cache microbenchmark, three timed runs, not production latency or API SLA.",
+    "Python tracemalloc excludes NumPy/native memory; no network/production database used."
+  ]
+}

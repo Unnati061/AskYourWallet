@@ -48,7 +48,8 @@ TOOL_DEFINITIONS = [
                             "Exact category name to filter by, e.g. 'Groceries', 'Dining', "
                             "'Transport', 'Housing', 'Utilities', 'Entertainment', 'Shopping', "
                             "'Healthcare', 'Education', 'Travel', 'Subscriptions', 'Insurance', "
-                            "'Personal Care', 'Gifts & Donations', 'Income', 'Transfer', 'Other'."
+                            "'Personal Care', 'Gifts & Donations', 'Income', 'Transfer', 'Other'. "
+                            "Use 'Needs Review' to filter unresolved transactions; this is a status, not Other."
                         ),
                     },
                     "type": {

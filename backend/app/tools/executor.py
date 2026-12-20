@@ -23,6 +23,9 @@ from app.models.transaction import Transaction
 from app.services.budget import get_budget_status_list, month_bounds
 from app.services.transaction import get_transactions
 from app.tools.definitions import TOOL_NAMES
+from app.tools.validation import ARGUMENT_MODELS
+from app.services.monthly_aggregate import monthly_buckets
+from pydantic import ValidationError
 
 logger = logging.getLogger(__name__)
 
@@ -82,6 +85,7 @@ def _shift_month(year: int, month: int, delta: int) -> tuple[int, int]:
 
 # --- Tool implementations -----------------------------------------------------
 
+
 async def get_transactions_tool(
     db: AsyncSession, user_id: uuid.UUID, args: dict
 ) -> dict:
@@ -97,7 +101,7 @@ async def get_transactions_tool(
         type_=tx_type,
         category=args.get("category") or None,
         search=args.get("search") or None,
-        limit=limit,
+        limit=limit + 1,
         offset=0,
     )
 
@@ -106,18 +110,19 @@ async def get_transactions_tool(
             "date": tx.date.isoformat(),
             "description": tx.description,
             "merchant": tx.merchant,
-            "category": tx.category or "Other",
+            "category": tx.category or "Needs Review",
             "type": tx.type,
             "amount": _money(tx.amount),
         }
-        for tx in rows
+        for tx in rows[:limit]
     ]
-    total = sum(item["amount"] for item in items)
+    total = sum((tx.amount for tx in rows[:limit]), Decimal("0.00"))
 
     return {
         "count": len(items),
-        "total_amount": round(total, 2),
-        "truncated": len(items) == limit,
+        "total_amount": _money(total),
+        "total_scope": "returned_rows_only",
+        "truncated": len(rows) > limit,
         "transactions": items,
     }
 
@@ -130,7 +135,11 @@ async def get_spending_by_category_tool(
     start, end = month_bounds(year, month)
 
     result = await db.execute(
-        select(Transaction.category, func.sum(Transaction.amount), func.count(Transaction.id))
+        select(
+            Transaction.category,
+            func.sum(Transaction.amount),
+            func.count(Transaction.id),
+        )
         .where(
             and_(
                 Transaction.user_id == user_id,
@@ -150,12 +159,14 @@ async def get_spending_by_category_tool(
         "total_spent": _money(total),
         "categories": [
             {
-                "category": row[0] or "Other",
+                "category": row[0] or "Needs Review",
                 "amount": _money(row[1]),
                 "transaction_count": int(row[2] or 0),
-                "share_of_spending_pct": round(
-                    float(Decimal(str(row[1] or 0)) / total * 100), 1
-                ) if total > 0 else 0.0,
+                "share_of_spending_pct": (
+                    round(float(Decimal(str(row[1] or 0)) / total * 100), 1)
+                    if total > 0
+                    else 0.0
+                ),
             }
             for row in rows
         ],
@@ -204,24 +215,7 @@ async def get_monthly_trend_tool(
     window_start = date(first_year, first_month, 1)
     _, window_end = month_bounds(now.year, now.month)
 
-    result = await db.execute(
-        select(Transaction.date, Transaction.type, Transaction.amount).where(
-            and_(
-                Transaction.user_id == user_id,
-                Transaction.date >= window_start,
-                Transaction.date < window_end,
-            )
-        )
-    )
-
-    buckets: dict[str, dict[str, Decimal]] = {}
-    for tx_date, tx_type, amount in result.all():
-        bucket = buckets.setdefault(
-            f"{tx_date.year}-{tx_date.month:02d}",
-            {"income": Decimal("0.00"), "expenses": Decimal("0.00")},
-        )
-        key = "income" if tx_type == "income" else "expenses"
-        bucket[key] += Decimal(str(amount))
+    buckets = await monthly_buckets(db, user_id, window_start, window_end)
 
     series = []
     for offset in range(-(months - 1), 1):
@@ -229,12 +223,14 @@ async def get_monthly_trend_tool(
         bucket = buckets.get(
             f"{y}-{m:02d}", {"income": Decimal("0.00"), "expenses": Decimal("0.00")}
         )
-        series.append({
-            "month": f"{y}-{m:02d}",
-            "income": _money(bucket["income"]),
-            "expenses": _money(bucket["expenses"]),
-            "net": _money(bucket["income"] - bucket["expenses"]),
-        })
+        series.append(
+            {
+                "month": f"{y}-{m:02d}",
+                "income": _money(bucket["income"]),
+                "expenses": _money(bucket["expenses"]),
+                "net": _money(bucket["income"] - bucket["expenses"]),
+            }
+        )
 
     return {"months_returned": len(series), "trend": series}
 
@@ -247,7 +243,9 @@ TOOL_HANDLERS = {
     "get_monthly_trend": get_monthly_trend_tool,
 }
 
-assert set(TOOL_HANDLERS) == set(TOOL_NAMES), "Tool definitions and handlers are out of sync"
+assert set(TOOL_HANDLERS) == set(
+    TOOL_NAMES
+), "Tool definitions and handlers are out of sync"
 
 
 async def execute_tool(
@@ -264,7 +262,16 @@ async def execute_tool(
         return {"error": f"Unknown tool '{name}'."}
 
     try:
-        return await handler(db, user_id, arguments or {})
+        validated = ARGUMENT_MODELS[name].model_validate(
+            arguments if arguments is not None else {}
+        )
+        return await handler(
+            db, user_id, validated.model_dump(mode="json", exclude_unset=True)
+        )
+    except ValidationError:
+        return {
+            "error": "Invalid tool arguments. Check dates, categories, types and allowed fields; no query was executed."
+        }
     except Exception as exc:  # noqa: BLE001 -- a tool failure must not 500 the chat
         logger.exception("Tool %s failed", name)
-        return {"error": f"Tool '{name}' failed: {exc}"}
+        return {"error": f"Tool '{name}' could not complete. Try a narrower query."}

@@ -1,0 +1,182 @@
+{
+  "utc": "2026-11-26T19:11:37.718446+00:00",
+  "database": "fresh_disposable_sqlite",
+  "groq_configured": true,
+  "checks": [
+    {
+      "name": "migrations_base_previous_head_repeat_downgrade_reupgrade",
+      "status": "passed"
+    },
+    {
+      "name": "postgresql_full_migration_sql_generation_no_live_server",
+      "status": "passed"
+    },
+    {
+      "name": "signup_login_invalid_password_and_missing_auth",
+      "status": "passed"
+    },
+    {
+      "name": "csv_contextual_rules_and_needs_review",
+      "status": "passed",
+      "imported": 8,
+      "review": 4
+    },
+    {
+      "name": "top_three_advisory_no_writes",
+      "status": "passed",
+      "suggestions": [
+        "Groceries",
+        "Healthcare",
+        "Subscriptions"
+      ]
+    },
+    {
+      "name": "bulk_correction_atomic_stale_foreign_and_explicit_other",
+      "status": "passed"
+    },
+    {
+      "name": "feedback_private_consent_default_opt_in_and_revoke",
+      "status": "passed"
+    },
+    {
+      "name": "normalized_context_memory_reuse_and_owner_isolation",
+      "status": "passed"
+    },
+    {
+      "name": "dashboard_budget_and_trend_exact_reconciliation",
+      "status": "passed",
+      "expense": "700.50",
+      "income": "5000.00",
+      "grocery_spent": "255.00",
+      "grocery_remaining": "45.00"
+    },
+    {
+      "name": "forgetting_removes_only_owner_memory_feedback_preserves_ledger",
+      "status": "passed"
+    }
+  ],
+  "live_groq": [
+    {
+      "question": "What was my total spending in November 2026? Give the total and category breakdown.",
+      "expected_tool": "get_spending_by_category",
+      "status": "passed",
+      "http_status": 200,
+      "elapsed_seconds": 1.911,
+      "response": {
+        "response": "**Total spending:**\u202f\u20b9700.50  \n\n**Category breakdown**\n- Groceries:\u202f\u20b9255.00  \n- Transport:\u202f\u20b9200.00  \n- Healthcare:\u202f\u20b9125.50  \n- Dining:\u202f\u20b9100.00  \n- Other:\u202f\u20b920.00",
+        "tool_calls": [
+          {
+            "name": "get_spending_by_category",
+            "arguments": {
+              "month": "2026-11"
+            },
+            "summary": "5 categories in 2026-11, 700.5 spent"
+          }
+        ],
+        "suggested_actions": [
+          "Show me the transactions behind my top category",
+          "How does that compare to last month?",
+          "Am I within budget on those categories?"
+        ],
+        "grounded": true,
+        "verification": "numbers_supported"
+      },
+      "expected_numerals": [
+        "700.50"
+      ]
+    },
+    {
+      "question": "What is my Groceries budget status in November 2026, including spent, limit and remaining?",
+      "expected_tool": "get_budget_status",
+      "status": "passed",
+      "http_status": 200,
+      "elapsed_seconds": 1.122,
+      "response": {
+        "response": "- **Spent:**\u202f\u20b9255.00  \n- **Limit:**\u202f\u20b9300.00  \n- **Remaining:**\u202f\u20b945.00  \n\nYou\u2019re within your Groceries budget for November\u202f2026, using 85\u202f% of the allocated amount.",
+        "tool_calls": [
+          {
+            "name": "get_budget_status",
+            "arguments": {
+              "month": "2026-11"
+            },
+            "summary": "1 budgets, 0 over limit"
+          }
+        ],
+        "suggested_actions": [
+          "Which budget am I closest to breaking?",
+          "How does this month compare to last month?",
+          "Where could I cut back to get under budget?"
+        ],
+        "grounded": true,
+        "verification": "numbers_supported"
+      },
+      "expected_numerals": [
+        "255",
+        "300",
+        "45"
+      ]
+    },
+    {
+      "question": "Show my monthly income and expense trend for the last 2 months.",
+      "expected_tool": "get_monthly_trend",
+      "status": "passed",
+      "http_status": 200,
+      "elapsed_seconds": 1.23,
+      "response": {
+        "response": "- **2026\u201110:** Income\u202f\u20b90.00\u2003Expenses\u202f\u20b90.00  \n- **2026\u201111:** Income\u202f\u20b95,000.00\u2003Expenses\u202f\u20b9700.50  \n\nYour net savings rose from zero in October to\u202f\u20b94,299.50 in November.",
+        "tool_calls": [
+          {
+            "name": "get_monthly_trend",
+            "arguments": {
+              "months": 2
+            },
+            "summary": "2 months of totals"
+          }
+        ],
+        "suggested_actions": [
+          "Which category drove the change?",
+          "What is my savings rate this month?",
+          "Am I over budget anywhere?"
+        ],
+        "grounded": true,
+        "verification": "numbers_supported"
+      },
+      "expected_numerals": [
+        "5000",
+        "700.50"
+      ]
+    },
+    {
+      "question": "List up to 3 of my Healthcare transactions in November 2026, including their total amount.",
+      "expected_tool": "get_transactions",
+      "status": "passed",
+      "http_status": 200,
+      "elapsed_seconds": 1.381,
+      "response": {
+        "response": "- \u20b9125.50 \u2013 2026\u201111\u201102 \u2013 Costco Pharmacy (Healthcare)\n\n**Total:** \u20b9125.50.",
+        "tool_calls": [
+          {
+            "name": "get_transactions",
+            "arguments": {
+              "category": "Healthcare",
+              "end_date": "2026-11-30",
+              "limit": 3,
+              "start_date": "2026-11-01"
+            },
+            "summary": "1 transactions, 125.5 total"
+          }
+        ],
+        "suggested_actions": [
+          "Group those by category",
+          "What was my largest expense?",
+          "How much did I spend in total last month?"
+        ],
+        "grounded": true,
+        "verification": "numbers_supported"
+      },
+      "expected_numerals": [
+        "125.50"
+      ]
+    }
+  ]
+}

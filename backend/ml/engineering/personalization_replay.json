@@ -1,0 +1,146 @@
+{
+  "dataset_sha256": "0424aed6e76f74a5b3b1ff61ccec43bc321622e6806da353b910b3b2c8108f6e",
+  "rows": 13168,
+  "merchant_prefix_groups": 213,
+  "previous_pipeline_same_stream": {
+    "rows": 13168,
+    "accuracy": 0.26602369380315916,
+    "macro_f1": 0.31463247356770235,
+    "coverage": 0.2734659781287971,
+    "other_rate": 0.7265340218712029,
+    "accepted_accuracy": 0.972785337406276,
+    "incorrect": 98
+  },
+  "cold_start": {
+    "rows": 13168,
+    "accuracy": 0.2854647630619684,
+    "macro_f1": 0.3446983495428095,
+    "coverage": 0.2929070473876063,
+    "other_rate": 0.7070929526123937,
+    "accepted_accuracy": 0.9745916515426497,
+    "incorrect": 98
+  },
+  "with_sequential_feedback": {
+    "rows": 13168,
+    "accuracy": 0.6251518833535844,
+    "macro_f1": 0.7373336892916498,
+    "coverage": 0.6297083839611178,
+    "other_rate": 0.37029161603888217,
+    "accepted_accuracy": 0.9927641099855282,
+    "incorrect": 60
+  },
+  "memory_hits": 4484,
+  "memory_keys": 3106,
+  "human_corrections": 4936,
+  "per_category": {
+    "Dining": {
+      "precision": 1.0,
+      "recall": 0.39800443458980045,
+      "f1-score": 0.5693893735130848,
+      "support": 902.0
+    },
+    "Education": {
+      "precision": 1.0,
+      "recall": 0.5814863102998696,
+      "f1-score": 0.7353668590272052,
+      "support": 767.0
+    },
+    "Entertainment": {
+      "precision": 1.0,
+      "recall": 0.48184818481848185,
+      "f1-score": 0.6503340757238307,
+      "support": 606.0
+    },
+    "Groceries": {
+      "precision": 1.0,
+      "recall": 0.420032310177706,
+      "f1-score": 0.5915813424345847,
+      "support": 619.0
+    },
+    "Healthcare": {
+      "precision": 0.9873116574147502,
+      "recall": 0.7459556620730977,
+      "f1-score": 0.8498293515358362,
+      "support": 1669.0
+    },
+    "Housing": {
+      "precision": 0.9992800575953924,
+      "recall": 0.8920308483290489,
+      "f1-score": 0.9426146010186757,
+      "support": 1556.0
+    },
+    "Insurance": {
+      "precision": 1.0,
+      "recall": 0.799468791500664,
+      "f1-score": 0.888560885608856,
+      "support": 753.0
+    },
+    "Personal Care": {
+      "precision": 0.9944444444444445,
+      "recall": 0.5907590759075908,
+      "f1-score": 0.7412008281573499,
+      "support": 303.0
+    },
+    "Shopping": {
+      "precision": 0.9971830985915493,
+      "recall": 0.24703419399860432,
+      "f1-score": 0.3959731543624161,
+      "support": 1433.0
+    },
+    "Subscriptions": {
+      "precision": 1.0,
+      "recall": 0.5161048689138577,
+      "f1-score": 0.6808300395256917,
+      "support": 1335.0
+    },
+    "Transfer": {
+      "precision": 0.9700934579439252,
+      "recall": 0.8864218616567037,
+      "f1-score": 0.9263721552878179,
+      "support": 1171.0
+    },
+    "Transport": {
+      "precision": 1.0,
+      "recall": 0.6522988505747126,
+      "f1-score": 0.7895652173913044,
+      "support": 696.0
+    },
+    "Travel": {
+      "precision": 1.0,
+      "recall": 0.526615969581749,
+      "f1-score": 0.6899128268991283,
+      "support": 526.0
+    },
+    "Utilities": {
+      "precision": 0.986322188449848,
+      "recall": 0.7800480769230769,
+      "f1-score": 0.8711409395973154,
+      "support": 832.0
+    },
+    "micro avg": {
+      "precision": 0.9927641099855282,
+      "recall": 0.6251518833535844,
+      "f1-score": 0.7671947809878844,
+      "support": 13168.0
+    },
+    "macro avg": {
+      "precision": 0.9953310646028506,
+      "recall": 0.6084363885246402,
+      "f1-score": 0.7373336892916498,
+      "support": 13168.0
+    },
+    "weighted avg": {
+      "precision": 0.9943486082043299,
+      "recall": 0.6251518833535844,
+      "f1-score": 0.7453668611892669,
+      "support": 13168.0
+    }
+  },
+  "limitations": [
+    "Exploratory, previously inspected synthetic source; not an independent final result.",
+    "Perfect oracle corrections are simulated, not real user feedback or measured Indian performance.",
+    "Raw repeats remain in this stream; do not compare its scores directly with deduplicated model tests.",
+    "CSV row order is random, not real chronology; no future labels are available at prediction time.",
+    "Memory mechanics use the actual resolver and context keys; SQL persistence/isolation tested separately."
+  ]
+}

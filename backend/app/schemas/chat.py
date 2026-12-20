@@ -8,13 +8,13 @@ from pydantic import BaseModel, Field
 class ChatMessage(BaseModel):
     """One turn of conversation history sent up from the client."""
     role: Literal["user", "assistant"]
-    content: str
+    content: str = Field(max_length=4000)
 
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
     # Prior turns for context. Capped server-side to keep the prompt bounded.
-    history: list[ChatMessage] = Field(default_factory=list)
+    history: list[ChatMessage] = Field(default_factory=list,max_length=16)
 
 
 class ToolCallRecord(BaseModel):
@@ -32,6 +32,7 @@ class ChatResponse(BaseModel):
     # False when the answer was produced without any database lookup, so the UI can
     # avoid implying the figures are grounded.
     grounded: bool = False
+    verification: Literal['no_lookup','numbers_supported','fallback','tool_error'] = 'no_lookup'
 
 
 class ChatStatus(BaseModel):

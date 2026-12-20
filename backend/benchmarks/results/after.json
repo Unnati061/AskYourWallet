@@ -1,0 +1,115 @@
+{
+  "label": "after",
+  "python": "3.12.6",
+  "fixture": {
+    "csv_rows": 5000,
+    "distinct_csv_descriptions": 5,
+    "transactions": 20000,
+    "preferences": 5000
+  },
+  "csv": {
+    "median_ms": 136.39859999966575,
+    "runs_ms": [
+      173.59699999906297,
+      136.39859999966575,
+      112.77049999989686
+    ],
+    "python_peak_bytes": 2406152
+  },
+  "dashboard": {
+    "median_ms": 91.0198000001401,
+    "runs_ms": [
+      91.0198000001401,
+      70.56630000079167,
+      119.00130000140052
+    ],
+    "python_peak_bytes": 71919
+  },
+  "manual_memory_lookup": {
+    "median_ms": 1.9037000001844717,
+    "runs_ms": [
+      1.7225999999936903,
+      1.9037000001844717,
+      3.9586000002600485
+    ],
+    "python_peak_bytes": 19802
+  },
+  "csv_profile": [
+    {
+      "function": "csv",
+      "calls": 1,
+      "self_seconds": 6e-05,
+      "cumulative_seconds": 0.5297951000000001
+    },
+    {
+      "function": "parse_csv_statement",
+      "calls": 1,
+      "self_seconds": 0.1431075,
+      "cumulative_seconds": 0.5297351
+    },
+    {
+      "function": "_to_decimal",
+      "calls": 5000,
+      "self_seconds": 0.16385750000000002,
+      "cumulative_seconds": 0.30161530000000003
+    },
+    {
+      "function": "sub",
+      "calls": 5015,
+      "self_seconds": 0.011786000000000001,
+      "cumulative_seconds": 0.0847793
+    },
+    {
+      "function": "_compile",
+      "calls": 5162,
+      "self_seconds": 0.017953200000000002,
+      "cumulative_seconds": 0.055227000000000005
+    },
+    {
+      "function": "isna",
+      "calls": 10002,
+      "self_seconds": 0.0285574,
+      "cumulative_seconds": 0.054128600000000006
+    },
+    {
+      "function": "<built-in method builtins.isinstance>",
+      "calls": 5645,
+      "self_seconds": 0.029068200000000002,
+      "cumulative_seconds": 0.029419900000000002
+    },
+    {
+      "function": "_isna",
+      "calls": 10002,
+      "self_seconds": 0.0253144,
+      "cumulative_seconds": 0.025571200000000002
+    },
+    {
+      "function": "<method 'sub' of 're.Pattern' objects>",
+      "calls": 5024,
+      "self_seconds": 0.0183151,
+      "cumulative_seconds": 0.0183151
+    },
+    {
+      "function": "<method 'strip' of 'str' objects>",
+      "calls": 15032,
+      "self_seconds": 0.0160954,
+      "cumulative_seconds": 0.0160954
+    },
+    {
+      "function": "read_csv",
+      "calls": 1,
+      "self_seconds": 5.3400000000000004e-05,
+      "cumulative_seconds": 0.0141492
+    },
+    {
+      "function": "_read",
+      "calls": 1,
+      "self_seconds": 0.00015910000000000002,
+      "cumulative_seconds": 0.014064400000000001
+    }
+  ],
+  "limitations": [
+    "Synthetic warm-cache microbenchmark, three timed runs, not production latency or API SLA.",
+    "Python tracemalloc excludes NumPy/native memory; no network/production database used."
+  ]
+}

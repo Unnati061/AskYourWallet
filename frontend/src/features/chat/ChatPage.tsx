@@ -28,6 +28,7 @@ interface Turn {
   toolCalls?: ToolCallRecord[];
   /** False on an assistant turn that came back without a database lookup. */
   grounded?: boolean;
+  verification?: ChatResponse['verification'];
 }
 
 let nextId = 1;
@@ -59,7 +60,7 @@ export function ChatPage() {
 
     // Only completed turns are replayed as history; the backend caps it at 8.
     // Read before appending, so the message being sent is not duplicated.
-    const history: ChatHistoryMessage[] = turnsRef.current.map((turn) => ({
+    const history: ChatHistoryMessage[] = turnsRef.current.slice(-8).map((turn) => ({
       role: turn.role,
       content: turn.content,
     }));
@@ -80,6 +81,7 @@ export function ChatPage() {
           content: answer.response,
           toolCalls: answer.tool_calls,
           grounded: answer.grounded,
+            verification: answer.verification,
         },
       ]);
       setSuggestions(answer.suggested_actions);
@@ -120,7 +122,7 @@ export function ChatPage() {
     <div className="flex flex-col gap-4">
       <PageHeader
         title="Chat"
-        description="Ask about your own numbers. Every figure is looked up in your ledger before it is quoted."
+        description="Ask about your ledger. Numerical claims are checked against fresh lookups; review the lookup trail for context."
         actions={
           turns.length > 0 ? (
             <Button
@@ -156,8 +158,8 @@ export function ChatPage() {
               Try asking
             </h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              Answers come from your transactions, budgets and monthly totals — never from
-              guesswork. If there is no data for a period, it will say so.
+              Ask about your transactions, budgets and monthly totals. Check the lookup trail
+              and verify important conclusions against your ledger.
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {STARTERS.map((question) => (
@@ -192,10 +194,10 @@ export function ChatPage() {
                 {turn.grounded ? (
                   <Badge variant="positive">
                     <ShieldCheck className="size-3" aria-hidden />
-                    From your ledger
+                      {turn.verification === 'fallback' ? 'Ledger summary' : 'Numbers checked'}
                   </Badge>
                 ) : (
-                  <Badge variant="warning">No lookup</Badge>
+                    <Badge variant="warning">{turn.verification === 'tool_error' ? 'Lookup not verified' : 'No verified lookup'}</Badge>
                 )}
               </div>
               <AnswerText text={turn.content} />

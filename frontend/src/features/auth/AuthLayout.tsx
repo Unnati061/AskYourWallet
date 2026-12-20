@@ -8,7 +8,7 @@ const POINTS = [
   {
     icon: TableProperties,
     title: "Import a statement",
-    body: "Drop in a CSV from your bank and every row is categorised on arrival.",
+    body: "Import a bank CSV, with uncertain categories kept ready for your review.",
   },
   {
     icon: PiggyBank,
@@ -18,7 +18,7 @@ const POINTS = [
   {
     icon: ArrowLeftRight,
     title: "Ask about the numbers",
-    body: "Questions are answered from your own ledger, never from guesswork.",
+    body: "Ask about your ledger and inspect the lookups behind each answer.",
   },
 ];
 

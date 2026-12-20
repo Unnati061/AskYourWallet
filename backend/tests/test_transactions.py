@@ -29,7 +29,8 @@ def test_parse_csv_statement_single_amount():
     assert parsed[0]["description"] == "Walmart"
     assert parsed[0]["amount"] == Decimal("50.00")
     assert parsed[0]["type"] == "expense"
-    assert parsed[0]["category"] == "Groceries"
+    # A general retailer does not identify the basket contents.
+    assert parsed[0]["category"] is None  # Needs review; not a confirmed Other.
 
     # Starbucks Expense
     assert parsed[1]["description"] == "Starbucks"
@@ -74,4 +75,5 @@ def test_parse_csv_statement_debit_credit():
     assert parsed[2]["description"] == "Netflix"
     assert parsed[2]["amount"] == Decimal("15.99")
     assert parsed[2]["type"] == "expense"
-    assert parsed[2]["category"] == "Entertainment"
+    # Streaming category is ambiguous across taxonomies; do not force a label.
+    assert parsed[2]["category"] is None

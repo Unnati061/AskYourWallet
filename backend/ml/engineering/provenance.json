@@ -1,0 +1,15 @@
+{
+  "dataset": "https://huggingface.co/datasets/DoDataThings/us-bank-transaction-categories-v2",
+  "dataset_sha256": "0424aed6e76f74a5b3b1ff61ccec43bc321622e6806da353b910b3b2c8108f6e",
+  "dataset_license_declared": "MIT",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "onnx_distribution": "Qdrant/all-MiniLM-L6-v2-onnx",
+  "base_model_license_declared": "Apache-2.0",
+  "experiment_dependencies": "../requirements-experiments.txt",
+  "experiment_winner_by_validation_coverage": "svm_minilm_agreement",
+  "selected_application_runtime": "existing_nb_plus_private_context_memory",
+  "decision": "Hybrid gains 1.14 percentage points of validation coverage but adds an encoder and second classifier, with lower assigned accuracy. Retain compact runtime; implement verified per-user memory. No exploratory test score used to choose runtime.",
+  "public_only": true,
+  "private_feedback_used_for_global_training": false,
+  "deployed": false
+}

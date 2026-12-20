@@ -5,13 +5,28 @@
 For a demo, click **Fill in the seeded demo account**, then **Sign in**. The first sign-in
 may take a little time while the backend starts; keep the page open and wait.
 
+Deployment recovery (20 December 2026) uses a replacement **free Render PostgreSQL**
+database. Its scheduled expiry is **19 January 2027**; export/migrate demo data before
+then to keep it available. Render's free API service can also sleep after inactivity.
+The additive presentation loader supports an explicit `--hosted` option for authorized
+Render demo provisioning; it never replaces existing ledger data.
+
 A personal finance assistant you can talk to. It imports your bank statements, categorises the
 transactions, tracks per-category budgets, and answers questions about your money in plain
-English — with every figure looked up in your own ledger before it is quoted.
+English, with scoped ledger lookups and checks for unsupported numerical claims.
 
-The chat assistant never reports a number it did not fetch from the database. That constraint is
-enforced in the backend (see [Grounding](#how-the-assistant-stays-grounded)), and surfaced in the
-UI as a per-answer trail of the lookups that produced it.
+The backend requires successful lookups for data questions and replaces answers containing
+unsupported numerals with a deterministic ledger summary. This checks numerical support,
+not semantic correctness or financial advice. Inspect the per-answer lookup trail.
+
+Latest local engineering work, reproducible benchmarks, rejected ML experiment, validation
+and remaining limits: [Engineering results](docs/ENGINEERING_RESULTS.md).
+
+Final verification (27 November 2026): **141 backend tests pass**, frontend build passes,
+and all four read-only assistant tools worked in live Groq chats against a disposable
+synthetic ledger. Live PostgreSQL testing remains unverified because no usable local
+server is installed/running. See the [verification report](docs/FINAL_VERIFICATION.md)
+and [controlled demo checklist](docs/DEMO_CHECKLIST.md), including a synthetic CSV fixture.
 
 ## Screens
 
@@ -26,8 +41,25 @@ UI as a per-answer trail of the lookups that produced it.
 Transactions preserve explicit user categories, then use keyword rules, a selective offline
 trained classifier, and finally the optional LLM. Uncertain offline predictions abstain.
 CSV import uses rules and the local classifier without per-row network calls; unresolved
-expenses become `Other`. Unmatched income is categorised as `Income` and bypasses the model.
+expenses are marked **Needs review**. Explicitly chosen `Other` remains a confirmed category.
+Unmatched income is categorised as `Income` and bypasses the model.
 See [model training and evaluation](backend/ml/README.md) for measured coverage and limitations.
+
+The latest **local-only** engineering update adds private contextual merchant memory,
+user-confirmed correction history with training consent off by default, Indian-purpose
+narration rules, and a Forget preferences control. Corrections can help matching future
+transactions without turning a broad store into a blanket category rule. No private data
+trains the global model. See [model comparisons and personalization results](backend/ml/engineering/README.md)
+for actual SVM/embedding/hybrid experiments, synthetic replay limitations and migration details.
+The normal backend launcher applies the new additive migration automatically on local startup.
+
+The focused cold-start study did not support another automatic-model change. It adds optional
+top-3 category suggestions to the editor, using a small public-data-only ranking profile.
+Suggestions require a user choice and Save; they never count as automatic coverage. On the
+same uncertain synthetic validation rows, top-3 recall improved **45.04% -> 52.71%**, with
+**73.60%** hit rate when suggestions are shown. These are exploratory results, not real Indian
+performance or a measured reduction in review time. See the [cold-start study](backend/ml/cold_start/README.md)
+for dataset provenance, rejected automatic candidates, per-category results and reproduction.
 
 ## Tech stack
 
@@ -38,7 +70,7 @@ See [model training and evaluation](backend/ml/README.md) for measured coverage 
 | Database | SQLite out of the box; PostgreSQL (Supabase / Neon free tier) by changing one env var |
 | Auth | JWT — `python-jose` + `passlib`, tokens issued by the API itself |
 | AI | Groq free tier (`openai/gpt-oss-120b`) with tool-use / function calling |
-| Transaction model | TF-IDF + Logistic Regression trained with scikit-learn; offline JSON/NumPy inference |
+| Transaction model | TF-IDF + Naive Bayes for bank descriptions; offline JSON/NumPy inference |
 | CSV import | pandas |
 
 Everything runs on free tiers. No paid API is required, and the app is fully usable with no AI key
@@ -102,12 +134,18 @@ The frontend's `VITE_API_URL` defaults to `http://localhost:8000/api`.
 
 ## Configuration
 
-All configuration is environment-based; nothing is hardcoded and no secret is committed. See
+Runtime configuration and credentials are supplied through environment variables/.env. See
 [`backend/.env.example`](backend/.env.example) for the annotated list — it covers the database URL,
 JWT signing secret and lifetime, the Groq key and models, the tool-loop safety valve, and the CORS
 origin. The frontend's single variable lives in [`frontend/.env.example`](frontend/.env.example).
 
 ## Tests
+
+The normal suite uses disposable SQLite with a mocked AI provider. The separate
+verification harness starts a real local API on a fresh migrated database; live Groq
+requests are opt-in and use only fictitious fixture transactions. Reproduction commands,
+what was actually tested and PostgreSQL limitations are in
+[FINAL_VERIFICATION.md](docs/FINAL_VERIFICATION.md).
 
 ```powershell
 .\backend\.venv\Scripts\python.exe -m pytest -c backend\pytest.ini
@@ -133,24 +171,56 @@ signed-in user's rows and feeds the result back; the model only ever sees data t
 return. The loop repeats until it produces prose, bounded by `GROQ_MAX_TOOL_ROUNDS`.
 
 The tools are `get_transactions`, `get_spending_by_category`, `get_budget_status` and
-`get_monthly_trend`. Two safeguards sit on top:
+`get_monthly_trend`. Safeguards include:
 
 - `user_id` is bound from the authenticated request, never from model output, so a hallucinated id
   cannot reach another account's data.
 - If a question looks like it is about actual figures and the model tried to answer without calling
   anything, the request is retried once with tool use forced.
+- Strict argument schemas reject invalid dates, categories and unexpected fields before SQL.
+  Tool errors do not qualify as successful grounding. Identical calls are cached within a turn.
+- Numeric tokens in a draft must occur in successful results; otherwise a deterministic summary
+  replaces the draft without another model call. This does not prove correct category attribution,
+  comparisons or statements expressed without numerals. It can reject valid unsupplied calculations.
+- Provider completions have a 12-second timeout, bounded rounds and a 35-second completion deadline.
+  Provider failures produce a sanitized retryable error; this is not an end-to-end response SLA.
 
-The response carries the tool calls that ran, plus a `grounded` flag, and the UI shows both — an
-answer with no lookup behind it is labelled as such instead of being presented as fact.
+The response carries tool records, `verification` and a `grounded` flag. Grounded means at least
+one successful lookup, not that every claim is correct. Transaction-list totals cover returned
+rows only; monthly aggregate tools provide whole-month totals. See the
+[engineering report](docs/ENGINEERING_RESULTS.md) for tests and limitations.
 
 ## Trained transaction categorisation model
 
-The integrated classifier uses **TF-IDF word unigrams and bigrams with balanced Logistic
-Regression** to categorise expense descriptions. It runs locally in the backend during manual
-transaction creation, description edits, and CSV import. It needs no API key and does not require
-payment mode, subcategory, amount, or date as model inputs.
+The current local pipeline uses **conservative context rules + one TF-IDF / Multinomial
+Naive Bayes bank-description classifier**. The household model has been retired from automatic
+decisions. Specific purpose (e.g. Costco Pharmacy) takes precedence over broad merchant names;
+street-address keywords and ambiguous department-store guesses are suppressed.
 
-### Dataset and training
+The final validation-only calibration check did not support lowering the 0.99 threshold:
+temperature scaling and category-specific thresholds increased errors on confirmation groups.
+Automatic accuracy/coverage are unchanged. Unresolved rows now display **Needs review**, with
+a filter and review button in Transactions. Choose a category (including Other) in the existing
+editor to resolve them. NULL represents pending review; explicit Other is distinct. Spending
+totals still include pending rows, while dashboards and budgets keep them separate from Other.
+No migration or automatic relabelling of existing Other rows is performed.
+See [threshold evaluation and review workflow](backend/ml/refinement/REVIEW_WORKFLOW.md) for
+measured results, per-category performance and limitations.
+
+Validation selected the simpler policy with a **0.99** model acceptance threshold. On a separately
+reserved 1,944-row synthetic final evaluation, assigned-category accuracy increased **60.59% ->
+97.29%**, while coverage fell **45.16% -> 22.74%**, Other rose **54.84% -> 77.26%**, overall accuracy
+fell **27.37% -> 22.12%**, and macro F1 fell **0.359 -> 0.261**. This precision-first trade-off
+reduces wrong automatic labels rather than forcing coverage. These are synthetic US results,
+not real Indian statement performance. Coverage remains insufficient for broad automatic use.
+
+See the [current refinement report](backend/ml/refinement/README.md) for validation candidates,
+final-set isolation, per-category results, reproduction and interview explanation. The
+[earlier audit](backend/ml/AUDIT.md) documents the superseded two-model pipeline. Nothing was
+deployed. Runtime uses numeric JSON/NumPy with no new training dependencies or API key required
+for local classification. Existing rows are not automatically reclassified.
+
+### Original household dataset and training
 
 Training uses the [Daily Transactions Dataset by prasad22 on Kaggle](https://www.kaggle.com/datasets/prasad22/daily-transactions-dataset).
 After duplicate removal and filtering to expenses with at least 15 examples per source category,
@@ -165,17 +235,23 @@ scikit-learn/SciPy dependencies. Training dependencies are separate from runtime
 
 ### Integration and fallback behaviour
 
-The classification order is **explicit user category → keyword rules → local model → optional
+The current classification order is **explicit user category → private context memory → Indian-purpose rules → conservative context rules → bank model → optional
 LLM fallback**. Only expenses reach the model. CSV import uses rules and local inference without
-per-row LLM requests; unresolved expenses become `Other`.
+per-row LLM requests; unresolved expenses have a null category and display as Needs review.
+Refund/reversal descriptions without a verified purpose remain pending. Feedback is private;
+remembering a preference and consenting to future training are separate controls. The existing
+income-handling step remains in place before expense ML inference.
 
-Model predictions are accepted only when their confidence is at least **0.50** and their source
+For historical reproduction only, household model predictions were accepted when confidence was at least **0.50** and their source
 label maps unambiguously to an app category. Supported mappings include Transportation → Transport,
 Health → Healthcare, Apparel → Shopping, and Beauty → Personal Care. Broad labels such as Food
 and Household abstain because they span multiple app categories. Blank text, unseen vocabulary,
 and uncertain predictions also abstain. Existing records are not automatically reclassified.
 
-### Evaluation results
+The bank model uses a validation-selected **0.99** threshold. Blank/OOV descriptions abstain.
+Manual LLM fallback has an eight-second timeout and a bounded one-hour success cache.
+
+### Historical household model evaluation results
 
 | Held-out test measurement | Result |
 |---|---:|
@@ -194,7 +270,8 @@ The originally supplied model achieved a reproduced 93.19% accuracy using additi
 including human-entered subcategory text. With subcategory and payment mode unavailable, its
 accuracy fell to 51.64%. The app therefore uses the retrained text-only classifier with abstention.
 
-Examples when no category is selected: `hair cut` → Personal Care; `mobile recharge` → Subscriptions.
+Examples when no category is selected: `Costco Pharmacy` → Healthcare; `Costco Gas` → Transport;
+`mobile recharge` → Utilities. Broad names and uncertain descriptions can abstain.
 Set `ML_CATEGORIZATION_ENABLED=false` in `backend/.env` to disable the local classifier. Missing
 or unreadable artifacts fall back to the existing categorisation path without blocking writes.
 

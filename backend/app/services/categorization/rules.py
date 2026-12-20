@@ -287,10 +287,62 @@ def categorize_by_rules(
             if pattern.search(haystack):
                 return category
 
-    for pattern, category in _cached_compile(tuple(DEFAULT_RULES.items())):
+    # Strip numbered street addresses before interpreting purchase context.
+    # For example University Blvd is an address, not evidence of tuition.
+    haystack = re.sub(
+        r"\b\d+\s+(?:[a-z]+\s+){0,5}(?:street|st|avenue|ave|boulevard|blvd|road|rd|lane|ln|drive|dr|court|ct|parkway|pkwy|way)\b.*$",
+        "", haystack,
+    )
+    # Department/purpose beats a broad merchant: a pharmacy inside a warehouse
+    # is healthcare; its petrol station is transport.
+    for pattern, category in _CONTEXT_RULES:
         if pattern.search(haystack):
             return category
 
+    # Payment processor alone does not identify spending purpose.
+    if re.search(r"\bpaypal\s+(?:transfer\s+(?:to|from)|money sent|friends and family)\b", haystack):
+        return "Transfer"
+
+    for pattern, category in _cached_compile(tuple(DEFAULT_RULES.items())):
+        if pattern.search(haystack):
+            # Names used as streets must not trigger an unrelated category.
+            if re.match(r"\s+(?:street|st|avenue|ave|boulevard|blvd|road|rd|lane|ln|drive|dr|court|ct|parkway|pkwy|way)\b", haystack[pattern.search(haystack).end():]):
+                continue
+            return category
+
+    return None
+
+
+_CONTEXT_RULES = tuple((re.compile(pattern), category) for pattern, category in [
+    (r"\b(?:pharmacy|prescription|dental|dentist|hospital|clinic)\b", "Healthcare"),
+    (r"\b(?:gas station|petrol|fuel|costco gas|subway fare)\b", "Transport"),
+    (r"\b(?:tuition|school fees?|college fees?)\b", "Education"),
+    (r"\b(?:electricity bill|water bill|phone bill|mobile recharge)\b", "Utilities"),
+])
+
+
+def categorize_safely(description: str) -> Optional[str]:
+    """Automatic assignment policy: require clear service/purpose evidence.
+
+    The broader helper remains available for explicit custom-rule use and audit.
+    Multi-purpose retailers and generic words are not trusted automatic labels.
+    """
+    result = categorize_by_rules(description)
+    if result in {"Healthcare", "Housing", "Utilities", "Insurance", "Transfer"}:
+        return result
+    # Restrict context search to the merchant portion, not its address.
+    text = re.sub(r"\b\d+\s+(?:[a-z]+\s+){0,5}(?:street|st|avenue|ave|boulevard|blvd|road|rd|lane|ln|drive|dr|court|ct|parkway|pkwy|way)\b.*$", "", description.lower())
+    if any(pattern.search(text) and category == result for pattern, category in _CONTEXT_RULES):
+        return result
+    # These brands identify a narrow service, unlike a department store.
+    trusted = {key: value for key, value in DEFAULT_RULES.items() if key in {
+        "starbucks", "mcdonald", "burger king", "dunkin", "chipotle", "taco bell",
+        "uber eats", "ubereats", "grubhub", "doordash", "lyft", "amtrak",
+        "coursera", "udemy", "airbnb", "expedia", "booking.com",
+    }}
+    for pattern, category in _cached_compile(tuple(trusted.items())):
+        if pattern.search(text) and category == result:
+            return result
     return None
 
 

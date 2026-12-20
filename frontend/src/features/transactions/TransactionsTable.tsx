@@ -18,15 +18,24 @@ export function TransactionsTable({
   items,
   onEdit,
   onDelete,
+  selected,
+  onToggle,
+  onTogglePage,
 }: {
   items: Transaction[];
   onEdit: (transaction: Transaction) => void;
   onDelete: (transaction: Transaction) => void;
+  selected: Set<string>;
+  onToggle: (id: string) => void;
+  onTogglePage: () => void;
 }) {
   return (
     <Table>
       <TableHeader>
         <TableRow className="hover:bg-transparent">
+          <TableHead className="w-8"><input type="checkbox" aria-label="Select pending rows on this page"
+            checked={items.some((tx) => tx.category === null) && items.filter((tx) => tx.category === null).every((tx) => selected.has(tx.id))}
+            onChange={onTogglePage} disabled={!items.some((tx) => tx.category === null)} /></TableHead>
           <TableHead className="w-[104px]">Date</TableHead>
           <TableHead>Description</TableHead>
           <TableHead className="w-[168px]">Category</TableHead>
@@ -47,10 +56,13 @@ export function TransactionsTable({
 
           return (
             <TableRow key={tx.id} className="group">
+              <TableCell><input type="checkbox" aria-label={`Select ${tx.merchant ?? tx.description} for review`}
+                disabled={tx.category !== null} checked={selected.has(tx.id)} onChange={() => onToggle(tx.id)} /></TableCell>
               <TableCell className="whitespace-nowrap">
                 <span className="figure text-xs text-muted-foreground">
                   {formatDate(tx.date, "d MMM yy")}
                 </span>
+                {tx.category_warning ? <button type="button" title={tx.category_warning} className="mt-1 block text-[11px] text-warning underline" onClick={() => onEdit(tx)}>Preference differs — review</button> : null}
               </TableCell>
 
               <TableCell className="max-w-[420px]">
@@ -66,7 +78,7 @@ export function TransactionsTable({
               <TableCell>
                 <span className="inline-flex items-center gap-2 text-xs">
                   <Icon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
-                  {tx.category ?? "Uncategorised"}
+                  {tx.category ?? "—"}
                 </span>
               </TableCell>
 
