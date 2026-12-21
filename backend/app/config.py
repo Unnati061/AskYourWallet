@@ -1,5 +1,6 @@
 from pydantic import field_validator
 from pydantic_settings import BaseSettings
+from urllib.parse import urlsplit
 
 
 class Settings(BaseSettings):
@@ -44,10 +45,12 @@ class Settings(BaseSettings):
         means the provider URL can be pasted directly into its environment settings.
         """
         url = str(value)
-        if url.startswith("postgres://"):
-            return "postgresql+asyncpg://" + url.removeprefix("postgres://")
-        if url.startswith("postgresql://"):
-            return "postgresql+asyncpg://" + url.removeprefix("postgresql://")
+        if url.startswith(("postgres://", "postgresql://")):
+            host = urlsplit(url).hostname or ""
+            # Neon supplies libpq SSL/channel-binding parameters. Psycopg's
+            # asynchronous dialect supports them without dropping protections.
+            driver = "psycopg" if host.endswith(".neon.tech") else "asyncpg"
+            return f"postgresql+{driver}://" + url.split("://", 1)[1]
         return url
 
     @property

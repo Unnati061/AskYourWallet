@@ -6,6 +6,8 @@ uvicorn[standard]==0.30.6
 sqlalchemy[asyncio]==2.0.35
 greenlet==3.1.1           # required by SQLAlchemy's async bridge
 asyncpg==0.29.0           # PostgreSQL driver (Supabase / Neon)
+psycopg[binary]==3.3.10   # Neon: supports libpq TLS/channel-binding parameters
+certifi==2026.7.22        # Verified public CA roots for external PostgreSQL TLS
 aiosqlite==0.20.0         # SQLite driver (zero-setup local dev + tests)
 alembic==1.13.2
 

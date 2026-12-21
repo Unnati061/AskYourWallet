@@ -1,11 +1,12 @@
 import asyncio
+import sys
 from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy.ext.asyncio import create_async_engine
 
 # Import all models so Alembic sees them for autogenerate
-from app.database import Base
+from app.database import Base, _engine_kwargs
 from app.models.user import User       # noqa: F401
 from app.models.transaction import Transaction  # noqa: F401
 from app.models.budget import Budget   # noqa: F401
@@ -51,7 +52,7 @@ def do_run_migrations(connection):
 
 async def run_migrations_online() -> None:
     """Run migrations in 'online' mode — connect to the actual database."""
-    engine = create_async_engine(settings.DATABASE_URL)
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs(settings.DATABASE_URL))
     async with engine.connect() as connection:
         await connection.run_sync(do_run_migrations)
     await engine.dispose()
@@ -60,4 +61,6 @@ async def run_migrations_online() -> None:
 if context.is_offline_mode():
     run_migrations_offline()
 else:
+    if sys.platform == "win32" and settings.DATABASE_URL.startswith("postgresql+psycopg"):
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     asyncio.run(run_migrations_online())

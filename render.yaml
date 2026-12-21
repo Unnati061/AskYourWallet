@@ -8,12 +8,13 @@ services:
     # Run migrations immediately before Uvicorn so a fresh database is ready
     # even on service plans where a separate pre-deploy command is unavailable.
     startCommand: cd backend && PYTHONPATH=. alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /api/ready
+    # Liveness probes must not keep a usage-metered free database awake.
+    # /api/ready remains available for explicit database readiness checks.
+    healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: askyourwallet-db
-          property: connectionString
+        # External Neon Free PostgreSQL URL; supplied securely, never in Git.
+        sync: false
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: GROQ_API_KEY
@@ -25,9 +26,3 @@ services:
       - key: GROQ_MAX_TOOL_ROUNDS
         value: "5"
 
-databases:
-  - name: askyourwallet-db
-    region: singapore
-    plan: free
-    databaseName: askyourwallet
-    user: askyourwallet
