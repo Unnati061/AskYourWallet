@@ -5,6 +5,7 @@
   "description": "AskYourWallet — AI-powered personal finance assistant (frontend)",
   "type": "module",
   "scripts": {
+    "test": "node --experimental-strip-types --test",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",

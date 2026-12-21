@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 
 import { AppShell } from "@/app/AppShell";
 import { ThemeProvider } from "@/app/ThemeProvider";
-import { Spinner } from "@/components/states";
+import { Spinner, ErrorState } from "@/components/states";
 import { AuthProvider } from "@/features/auth/AuthProvider";
 import { useAuth } from "@/features/auth/auth-context";
 import { LoginPage } from "@/features/auth/LoginPage";
@@ -41,15 +41,24 @@ const SettingsPage = React.lazy(() =>
  * signed-in user to the login screen.
  */
 function RequireAuth() {
-  const { user, initialising } = useAuth();
+  const { user, initialising, sessionError, retrySession } = useAuth();
   const location = useLocation();
 
   if (initialising) {
     return (
-      <div className="flex min-h-svh items-center justify-center">
+      <div className="flex min-h-svh flex-col gap-3 items-center justify-center px-6 text-center">
         <Spinner label="Restoring your session" />
+        <p role="status" className="max-w-sm text-xs text-muted-foreground">Connecting to the server. If it is starting, this can take up to 90 seconds.</p>
       </div>
     );
+  }
+
+  if (sessionError) {
+    return <div className="flex min-h-svh items-center justify-center p-6"><div className="w-full max-w-lg space-y-3">
+      <h1 className="text-lg font-semibold">Unable to reconnect</h1>
+      <p className="text-sm text-muted-foreground">Your saved sign-in has been kept. Retry the connection when the server is available.</p>
+      <ErrorState message={sessionError} onRetry={retrySession} />
+    </div></div>;
   }
 
   if (!user) {

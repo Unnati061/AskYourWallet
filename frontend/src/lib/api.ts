@@ -1,4 +1,5 @@
 import axios, { AxiosError } from "axios";
+import {shouldInvalidateSession} from './startup';
 
 /**
  * Single axios instance for the whole app.
@@ -49,7 +50,7 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
-    if (error.response?.status === 401) {
+    if (shouldInvalidateSession(error, getToken())) {
       clearToken();
       onUnauthorized?.();
     }

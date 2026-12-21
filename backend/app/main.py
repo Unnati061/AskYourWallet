@@ -1,7 +1,13 @@
 import logging
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi import Depends, HTTPException, Response
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.database import get_db
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
@@ -57,6 +63,19 @@ app.include_router(categories.router)
 app.include_router(budgets.router)
 app.include_router(dashboard.router)
 app.include_router(chat.router)
+
+
+@app.get('/api/ready', tags=['meta'])
+async def ready(response: Response, db: AsyncSession = Depends(get_db)):
+    """Read-only database readiness; liveness remains independent at /health."""
+    response.headers['Cache-Control'] = 'no-store'
+    try:
+        async with asyncio.timeout(5):
+            await db.execute(text('SELECT 1'))
+    except (SQLAlchemyError, TimeoutError, OSError) as exc:
+        logger.warning('Database readiness failed (%s)', type(exc).__name__)
+        raise HTTPException(503, 'The database is temporarily unavailable. Please try again.') from None
+    return {'status': 'ready'}
 
 
 @app.get("/health", tags=["meta"])

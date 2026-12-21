@@ -3,7 +3,9 @@
 **[Open the live app](https://frontend-delta-cyan-rok78wslbe.vercel.app)**
 
 For a demo, click **Fill in the seeded demo account**, then **Sign in**. The first sign-in
-may take a little time while the backend starts; keep the page open and wait.
+may take about a minute while the backend starts. Sign-in now retries temporary startup
+failures for up to 90 seconds and displays its connection status. Network failures no
+longer erase a saved login. See [availability findings and verification](docs/RELIABILITY.md).
 
 Deployment recovery (20 December 2026) uses a replacement **free Render PostgreSQL**
 database. Its scheduled expiry is **19 January 2027**; export/migrate demo data before

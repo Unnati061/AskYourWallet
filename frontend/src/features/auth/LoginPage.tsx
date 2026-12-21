@@ -28,6 +28,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [formError, setFormError] = React.useState<string | null>(null);
+  const [connectionStatus, setConnectionStatus] = React.useState<string | null>(null);
 
   const {
     register,
@@ -46,12 +47,13 @@ export function LoginPage() {
 
   const onSubmit = async (values: LoginValues) => {
     setFormError(null);
+    setConnectionStatus('Connecting to your account…');
     try {
-      signIn(await login(values));
+      signIn(await login(values, () => setConnectionStatus('The server is starting or busy. Retrying automatically for up to 90 seconds…')));
       navigate((location.state as { from?: string } | null)?.from ?? "/", { replace: true });
     } catch (error) {
       setFormError(errorMessage(error, "Could not sign in."));
-    }
+    } finally {setConnectionStatus(null);}
   };
 
   return (
@@ -65,6 +67,7 @@ export function LoginPage() {
         </div>
 
         {formError ? <ErrorState message={formError} /> : null}
+        {connectionStatus ? <p role="status" className="text-xs text-muted-foreground">{connectionStatus}</p> : null}
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div className="space-y-1.5">

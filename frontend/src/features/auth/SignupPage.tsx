@@ -29,6 +29,7 @@ export function SignupPage() {
   const { user, signIn } = useAuth();
   const navigate = useNavigate();
   const [formError, setFormError] = React.useState<string | null>(null);
+  const [connectionStatus, setConnectionStatus] = React.useState<string | null>(null);
 
   const {
     register,
@@ -43,13 +44,14 @@ export function SignupPage() {
 
   const onSubmit = async (values: SignupValues) => {
     setFormError(null);
+    setConnectionStatus('Connecting to the server…');
     try {
       // Signup returns a token as well as the user, so this logs straight in.
-      signIn(await signup(values));
+      signIn(await signup(values, () => setConnectionStatus('The server is starting or busy. Waiting before creating your account…')));
       navigate("/", { replace: true });
     } catch (error) {
       setFormError(errorMessage(error, "Could not create the account."));
-    }
+    } finally {setConnectionStatus(null);}
   };
 
   return (
@@ -63,6 +65,7 @@ export function SignupPage() {
         </div>
 
         {formError ? <ErrorState message={formError} /> : null}
+        {connectionStatus ? <p role="status" className="text-xs text-muted-foreground">{connectionStatus}</p> : null}
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div className="space-y-1.5">

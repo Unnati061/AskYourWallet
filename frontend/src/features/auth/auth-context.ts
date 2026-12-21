@@ -6,6 +6,8 @@ export interface AuthContextValue {
   user: User | null;
   /** True until the stored token has been checked against /auth/me. */
   initialising: boolean;
+  sessionError: string | null;
+  retrySession: () => void;
   signIn: (payload: TokenResponse) => void;
   signOut: () => void;
   refresh: () => Promise<void>;
