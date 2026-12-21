@@ -25,4 +25,3 @@ services:
         value: openai/gpt-oss-20b
       - key: GROQ_MAX_TOOL_ROUNDS
         value: "5"
-

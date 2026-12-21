@@ -7,13 +7,13 @@ may take about a minute while the backend starts. Sign-in now retries temporary 
 failures for up to 90 seconds and displays its connection status. Network failures no
 longer erase a saved login. See [availability findings and verification](docs/RELIABILITY.md).
 
-Deployment recovery (20 December 2026) uses a replacement **free Render PostgreSQL**
-database. Its scheduled expiry is **19 January 2027**; export/migrate demo data before
-then to keep it available. Render's free API service can also sleep after inactivity.
-The additive presentation loader supports an explicit `--hosted` option for authorized
-Render demo provisioning; it never replaces existing ledger data.
-Recovery includes live PostgreSQL migration/seeding, public browser sign-in and
-deployed dashboard/budget verification: [deployment recovery report](docs/DEPLOYMENT_RECOVERY.md).
+The hosted database was migrated to **Neon Free PostgreSQL on 21 December 2026**,
+preserving existing accounts, password hashes, transactions, budgets and preferences.
+The active database no longer has Render's fixed 30-day expiry. The original Render
+database is retained as a read-only rollback copy until its existing 19 January 2027
+expiry. Both active services remain on free plans; usage limits and backend cold
+starts still apply. See [migration and preservation checks](docs/NEON_MIGRATION.md).
+The [earlier recovery report](docs/DEPLOYMENT_RECOVERY.md) is historical.
 
 A personal finance assistant you can talk to. It imports your bank statements, categorises the
 transactions, tracks per-category budgets, and answers questions about your money in plain
